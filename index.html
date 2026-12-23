@@ -1,0 +1,2621 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="sticker">
+  <title>圖1-1-2 認識圖書館的位置和服務人員｜國小低年級互動學習</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --tertiary-soft: #e0f5fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-soft: #fde8e8;
+
+      /* Semantic */
+      --positive: #157a46;
+      --on-positive: #ffffff;
+      --positive-soft: #e6f6ed;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Focus */
+      --focus: #c2207f;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Type Scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.65rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.85rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.28rem);
+      --label-size: clamp(0.85rem, 0.8rem + 0.15vw, 0.95rem);
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.25rem;
+
+      /* Style effects */
+      --shadow-pink: 0 6px 18px rgb(194 32 127 / 0.16);
+      --shadow-pink-deep: 0 10px 28px rgb(194 32 127 / 0.28);
+      --shadow-grape: 0 6px 18px rgb(124 82 170 / 0.16);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.26);
+      --shadow-sky: 0 6px 18px rgb(0 150 204 / 0.16);
+      --shadow-positive: 0 6px 18px rgb(21 122 70 / 0.16);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-3px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1024px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* =====================================================================
+       Vertical Right-Side Zhuyin (Bopomofo) System
+       Places vertical Zhuyin strictly to the right of each Chinese character
+       ===================================================================== */
+    .zy-text {
+      line-height: 2.1;
+      letter-spacing: 0.02em;
+    }
+    .zy-unit {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin-inline-end: 0.12em;
+    }
+    .zy-han {
+      display: inline-block;
+      line-height: 1.15;
+    }
+    .zy-bpmf {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      margin-inline-start: 0.06em;
+      font-size: 0.46em;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--on-surface-variant);
+      user-select: none;
+    }
+    .zy-bpmf.zy-neutral {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .zy-col {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+    .zy-dot {
+      display: block;
+      line-height: 0.65;
+      font-size: 1.05em;
+      margin-bottom: 0.06em;
+    }
+    .zy-tone {
+      align-self: flex-end;
+      line-height: 0.9;
+      margin-bottom: 0.12em;
+      margin-inline-start: 0.02em;
+      font-size: 0.95em;
+    }
+    .zy-tone.zy-tone-single {
+      align-self: center;
+      margin-bottom: 0.2em;
+    }
+    .zy-space {
+      display: inline-block;
+      width: 0.35em;
+    }
+    .zy-punct {
+      display: inline-block;
+      vertical-align: middle;
+      margin-inline: 0.04em;
+    }
+
+    /* Inherit text color inside colored buttons & badges */
+    .btn .zy-bpmf,
+    .badge-solid .zy-bpmf,
+    .stage-pill.is-done .zy-bpmf,
+    .stage-pill.is-active .zy-bpmf,
+    .quiz-opt.is-correct .zy-bpmf {
+      color: inherit;
+      opacity: 0.92;
+    }
+
+    body.hide-zhuyin .zy-bpmf {
+      display: none;
+    }
+    body.hide-zhuyin .zy-unit {
+      margin-inline-end: 0;
+    }
+    body.hide-zhuyin .zy-text {
+      line-height: 1.7;
+    }
+
+    /* =====================================================================
+       Typography & Hero
+       ===================================================================== */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-grape {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+    }
+
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.9;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .goal-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .goal-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .goal-tile:first-child .goal-label { color: var(--primary); }
+    .goal-tile:last-child .goal-label { color: var(--positive); }
+
+    /* =====================================================================
+       Buttons (Big Touch-Friendly Pills)
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+    .btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-outline.is-on {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-tts {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-lg);
+      font-size: var(--label-size);
+    }
+    .btn-tts.is-speaking {
+      background: var(--primary);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* =====================================================================
+       Progress Panel (Lollipop Bar + Stage Map)
+       ===================================================================== */
+    .progress-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .progress-title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-count {
+      font-variant-numeric: tabular-nums;
+      font-weight: 900;
+      color: var(--primary);
+      font-size: var(--subhead-size);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    .stage-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-pill:hover {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .stage-pill.is-done {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .stage-pill.is-active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* =====================================================================
+       Stage Cards (6 Levels + Final)
+       ===================================================================== */
+    .stage-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-md);
+    }
+    .stage-card:nth-of-type(3n+2) { box-shadow: var(--shadow-sky); }
+    .stage-card:nth-of-type(3n+3) { box-shadow: var(--shadow-grape); }
+
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .stage-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .stage-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stage-num {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-badge.is-done {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .stage-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.85;
+    }
+
+    .stage-explain {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    /* =====================================================================
+       Interactive Areas
+       ===================================================================== */
+    .interact-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .interact-prompt {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .svg-stage-wrap {
+      width: 100%;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .svg-scene {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 320px;
+    }
+
+    /* Interactive hotspots & choice grids */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .interact-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 64px;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: center;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .interact-card:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-pink);
+      border-color: var(--primary);
+    }
+    .interact-card.is-selected {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .interact-card.is-visited {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    .interact-card-title {
+      font-weight: 800;
+      font-size: var(--body-size);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-grape);
+      min-height: 64px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .feedback-panel.is-success {
+      background: var(--positive-soft);
+      color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .feedback-panel.is-hint {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+    .feedback-panel.is-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* =====================================================================
+       Quiz Check Section
+       ===================================================================== */
+    .quiz-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-heading {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-question {
+      font-weight: 700;
+      font-size: var(--body-size);
+      margin: 0;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-positive);
+    }
+    .quiz-opt.is-wrong {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+    .quiz-opt.is-correct .opt-letter {
+      background: var(--on-positive);
+      color: var(--positive);
+    }
+
+    .stage-next-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+    }
+
+    /* =====================================================================
+       Stage 6 Borrowing Steps & Stage 5 Roleplay
+       ===================================================================== */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .interact-card.is-visited .step-badge {
+      background: var(--positive);
+    }
+
+    /* =====================================================================
+       Final Self-Check, Real-Life Mission & Certificate
+       ===================================================================== */
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-btn {
+      width: 100%;
+      min-height: 56px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-btn:hover {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+    }
+    .check-btn.is-checked {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .cert-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+
+    .field-label {
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .pill-input {
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .certificate-frame {
+      background: var(--surface-container-low);
+      border: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+      text-align: center;
+    }
+
+    .cert-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .cert-name {
+      font-size: var(--display-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .cert-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile adaptation */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-panel, .stage-card, .certificate-frame {
+        padding: var(--space-lg);
+      }
+      .btn {
+        width: 100%;
+      }
+      .control-bar .btn,
+      .stage-head .btn {
+        width: auto;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero / Opening Card -->
+    <header class="hero-panel">
+      <div class="hero-top-row">
+        <span class="pill-badge" data-zy="圖[ㄊㄨˊ]1-1-2・國[ㄍㄨㄛˊ]小[ㄒㄧㄠˇ]一[ㄧ]、二[ㄦˋ]年[ㄋㄧㄢˊ]級[ㄐㄧˊ]自[ㄗˋ]學[ㄒㄩㄝˊ]"></span>
+        <div class="control-bar">
+          <button type="button" id="btn-toggle-zhuyin" class="btn btn-outline btn-sm is-on" onclick="toggleZhuyin()" aria-pressed="true">
+            <i data-lucide="type" aria-hidden="true"></i>
+            <span data-zy="注[ㄓㄨˋ]音[ㄧㄣ]：開[ㄎㄞ]"></span>
+          </button>
+          <button type="button" id="btn-hero-tts" class="btn btn-tts" onclick="speakSection('hero', this)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span data-zy="聽[ㄊㄧㄥ]老[ㄌㄠˇ]師[ㄕ]唸[ㄋㄧㄢˋ]"></span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h1 class="display">
+          <span data-zy="認[ㄖㄣˋ]識[ㄕˋ]"></span><em><span data-zy="圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]"></span></em><span data-zy="的[˙ㄉㄜ]位[ㄨㄟˋ]置[ㄓˋ]和[ㄏㄢˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]"></span>
+        </h1>
+        <p class="hero-lede" data-zy="小[ㄒㄧㄠˇ]朋[ㄆㄥˊ]友[ㄧㄡˇ]，歡[ㄏㄨㄢ]迎[ㄧㄥˊ]來[ㄌㄞˊ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]冒[ㄇㄠˋ]險[ㄒㄧㄢˇ]！完[ㄨㄢˊ]成[ㄔㄥˊ]六[ㄌㄧㄡˋ]個[ㄍㄜˋ]小[ㄒㄧㄠˇ]關[ㄍㄨㄢ]卡[ㄎㄚˇ]，就[ㄐㄧㄡˋ]能[ㄋㄥˊ]領[ㄌㄧㄥˇ]取[ㄑㄩˇ]通[ㄊㄨㄥ]關[ㄍㄨㄢ]證[ㄓㄥˋ]書[ㄕㄨ]喔[ㄛ]！"></p>
+      </div>
+
+      <div class="goals-grid">
+        <div class="goal-tile">
+          <span class="goal-label"><i data-lucide="compass" aria-hidden="true"></i><span data-zy="知[ㄓ]識[ㄕˋ]目[ㄇㄨˋ]標[ㄅㄧㄠ]"></span></span>
+          <span data-zy="認[ㄖㄣˋ]識[ㄕˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]的[˙ㄉㄜ]位[ㄨㄟˋ]置[ㄓˋ]及[ㄐㄧˊ]服[ㄈㄨˊ]務[ㄨˋ]的[˙ㄉㄜ]人[ㄖㄣˊ]員[ㄩㄢˊ]。"></span>
+        </div>
+        <div class="goal-tile">
+          <span class="goal-label"><i data-lucide="heart" aria-hidden="true"></i><span data-zy="態[ㄊㄞˋ]度[ㄉㄨˋ]目[ㄇㄨˋ]標[ㄅㄧㄠ]"></span></span>
+          <span data-zy="培[ㄆㄟˊ]養[ㄧㄤˇ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]習[ㄒㄧˊ]慣[ㄍㄨㄢˋ]，學[ㄒㄩㄝˊ]會[ㄏㄨㄟˋ]珍[ㄓㄣ]惜[ㄒㄧˊ]圖[ㄊㄨˊ]書[ㄕㄨ]、喜[ㄒㄧˇ]愛[ㄞˋ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]。"></span>
+        </div>
+        <div class="goal-tile">
+          <span class="goal-label"><i data-lucide="book-open-check" aria-hidden="true"></i><span data-zy="實[ㄕˊ]踐[ㄐㄧㄢˋ]目[ㄇㄨˋ]標[ㄅㄧㄠ]"></span></span>
+          <span data-zy="能[ㄋㄥˊ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]借[ㄐㄧㄝˋ]閱[ㄩㄝˋ]圖[ㄊㄨˊ]書[ㄕㄨ]，並[ㄅㄧㄥˋ]對[ㄉㄨㄟˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]。"></span>
+        </div>
+      </div>
+
+      <div id="tts-status-note" class="feedback-panel is-hint hidden" role="status" aria-live="polite"></div>
+    </header>
+
+    <main class="page-grid" style="padding: 0; width: 100%;">
+      <!-- Progress Panel -->
+      <section class="progress-panel" aria-label="學習進度">
+        <div class="progress-header">
+          <div class="progress-title">
+            <i data-lucide="map" aria-hidden="true"></i>
+            <span data-zy="我[ㄨㄛˇ]的[˙ㄉㄜ]闖[ㄔㄨㄤˇ]關[ㄍㄨㄢ]進[ㄐㄧㄣˋ]度[ㄉㄨˋ]"></span>
+          </div>
+          <div class="progress-count" id="progress-label">0 / 6</div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <nav class="stage-nav" aria-label="關卡快速移動">
+          <button type="button" class="stage-pill" id="nav-1" onclick="jumpToStage('stage-1')"><span data-zy="第[ㄉㄧˋ]1關[ㄍㄨㄢ]：認[ㄖㄣˋ]識[ㄕˋ]環[ㄏㄨㄢˊ]境[ㄐㄧㄥˋ]"></span></button>
+          <button type="button" class="stage-pill" id="nav-2" onclick="jumpToStage('stage-2')"><span data-zy="第[ㄉㄧˋ]2關[ㄍㄨㄢ]：找[ㄓㄠˇ]出[ㄔㄨ]位[ㄨㄟˋ]置[ㄓˋ]"></span></button>
+          <button type="button" class="stage-pill" id="nav-3" onclick="jumpToStage('stage-3')"><span data-zy="第[ㄉㄧˋ]3關[ㄍㄨㄢ]：認[ㄖㄣˋ]識[ㄕˋ]志[ㄓˋ]工[ㄍㄨㄥ]"></span></button>
+          <button type="button" class="stage-pill" id="nav-4" onclick="jumpToStage('stage-4')"><span data-zy="第[ㄉㄧˋ]4關[ㄍㄨㄢ]：志[ㄓˋ]工[ㄍㄨㄥ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]"></span></button>
+          <button type="button" class="stage-pill" id="nav-5" onclick="jumpToStage('stage-5')"><span data-zy="第[ㄉㄧˋ]5關[ㄍㄨㄢ]：問[ㄨㄣˋ]好[ㄏㄠˇ]謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]"></span></button>
+          <button type="button" class="stage-pill" id="nav-6" onclick="jumpToStage('stage-6')"><span data-zy="第[ㄉㄧˋ]6關[ㄍㄨㄢ]：實[ㄕˊ]踐[ㄐㄧㄢˋ]借[ㄐㄧㄝˋ]書[ㄕㄨ]"></span></button>
+          <button type="button" class="stage-pill" id="nav-final" onclick="jumpToStage('stage-final')"><span data-zy="總[ㄗㄨㄥˇ]任[ㄖㄣˋ]務[ㄨˋ]與[ㄩˇ]證[ㄓㄥˋ]書[ㄕㄨ]"></span></button>
+        </nav>
+      </section>
+
+      <!-- ===============================================================
+           STAGE 1: 認識圖書館外觀與環境
+           =============================================================== -->
+      <section id="stage-1" class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title-group">
+            <div class="stage-meta-row">
+              <span class="stage-num" data-zy="第[ㄉㄧˋ]1關[ㄍㄨㄢ]"></span>
+              <span class="status-badge" id="status-1" data-zy="準[ㄓㄨㄣˇ]備[ㄅㄟˋ]挑[ㄊㄧㄠ]戰[ㄓㄢˋ]"></span>
+            </div>
+            <h2 class="stage-heading" data-zy="認[ㄖㄣˋ]識[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]外[ㄨㄞˋ]觀[ㄍㄨㄢ]與[ㄩˇ]環[ㄏㄨㄢˊ]境[ㄐㄧㄥˋ]"></h2>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakSection('stage-1', this)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span data-zy="聽[ㄊㄧㄥ]這[ㄓㄜˋ]關[ㄍㄨㄢ]"></span>
+          </button>
+        </div>
+
+        <div class="stage-explain" data-zy="說[ㄕㄨㄛ]一[ㄧ]說[ㄕㄨㄛ]，你[ㄋㄧˇ]知[ㄓ]道[ㄉㄠˋ]這[ㄓㄜˋ]裡[ㄌㄧˇ]是[ㄕˋ]哪[ㄋㄚˇ]裡[ㄌㄧˇ]嗎[˙ㄇㄚ]？這[ㄓㄜˋ]裡[ㄌㄧˇ]是[ㄕˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]的[˙ㄉㄜ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]！低[ㄉㄧ]、中[ㄓㄨㄥ]年[ㄋㄧㄢˊ]級[ㄐㄧˊ]以[ㄧˇ]紙[ㄓˇ]本[ㄅㄣˇ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]為[ㄨㄟˊ]主[ㄓㄨˇ]，館[ㄍㄨㄢˇ]內[ㄋㄟˋ]有[ㄧㄡˇ]書[ㄕㄨ]架[ㄐㄧㄚˋ]、紙[ㄓˇ]本[ㄅㄣˇ]圖[ㄊㄨˊ]書[ㄕㄨ]、閱[ㄩㄝˋ]讀[ㄉㄨˊ]座[ㄗㄨㄛˋ]位[ㄨㄟˋ]和[ㄏㄢˋ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]櫃[ㄍㄨㄟˋ]檯[ㄊㄞˊ]。"></div>
+
+        <div class="interact-box">
+          <p class="interact-prompt">
+            <i data-lucide="hand" aria-hidden="true"></i>
+            <span data-zy="點[ㄉㄧㄢˇ]點[ㄉㄧㄢˇ]下[ㄒㄧㄚˋ]面[ㄇㄧㄢˋ]四[ㄙˋ]個[ㄍㄜˋ]地[ㄉㄧˋ]方[ㄈㄤ]，認[ㄖㄣˋ]識[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]的[˙ㄉㄜ]環[ㄏㄨㄢˊ]境[ㄐㄧㄥˋ]吧[˙ㄅㄚ]！"></span>
+          </p>
+
+          <div class="svg-stage-wrap">
+            <svg class="svg-scene" viewBox="0 0 720 260" aria-hidden="true">
+              <rect x="10" y="15" width="700" height="230" rx="22" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="3"/>
+              <!-- Doorway & Sign -->
+              <rect x="40" y="65" width="120" height="175" rx="14" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"/>
+              <rect x="52" y="34" width="96" height="34" rx="17" fill="var(--primary)"/>
+              <text x="100" y="57" text-anchor="middle" fill="var(--on-primary)" font-size="16" font-weight="800">圖書館</text>
+              <circle cx="142" cy="155" r="6" fill="var(--data-4)"/>
+              <!-- Bookshelf -->
+              <rect x="195" y="45" width="180" height="190" rx="12" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="3"/>
+              <line x1="195" y1="105" x2="375" y2="105" stroke="var(--tertiary)" stroke-width="3"/>
+              <line x1="195" y1="168" x2="375" y2="168" stroke="var(--tertiary)" stroke-width="3"/>
+              <!-- Books on shelf -->
+              <rect x="210" y="60" width="18" height="43" rx="4" fill="var(--data-1)"/>
+              <rect x="232" y="64" width="16" height="39" rx="4" fill="var(--data-2)"/>
+              <rect x="252" y="58" width="20" height="45" rx="4" fill="var(--data-3)"/>
+              <rect x="276" y="65" width="16" height="38" rx="4" fill="var(--data-4)"/>
+              <rect x="214" y="122" width="18" height="44" rx="4" fill="var(--data-3)"/>
+              <rect x="236" y="126" width="20" height="40" rx="4" fill="var(--data-1)"/>
+              <rect x="260" y="120" width="16" height="46" rx="4" fill="var(--data-4)"/>
+              <rect x="282" y="124" width="18" height="42" rx="4" fill="var(--data-2)"/>
+              <!-- Reading Table & Chairs -->
+              <rect x="405" y="150" width="135" height="18" rx="9" fill="var(--data-2)"/>
+              <rect x="422" y="168" width="12" height="58" rx="6" fill="var(--data-2)"/>
+              <rect x="510" y="168" width="12" height="58" rx="6" fill="var(--data-2)"/>
+              <!-- Open paper book on table -->
+              <path d="M445 148 Q468 134 472 148 Q476 134 499 148 L499 130 Q476 118 472 130 Q468 118 445 130 Z" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2.5"/>
+              <!-- Counter -->
+              <rect x="565" y="130" width="120" height="105" rx="14" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"/>
+              <rect x="557" y="122" width="136" height="18" rx="9" fill="var(--primary)"/>
+              <text x="625" y="176" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">借還書櫃檯</text>
+              <circle cx="625" cy="95" r="18" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="3"/>
+            </svg>
+          </div>
+
+          <div class="choice-grid">
+            <button type="button" class="interact-card" id="s1-spot-sign" onclick="exploreStage1('sign')">
+              <span class="interact-card-title"><i data-lucide="signpost" aria-hidden="true"></i><span data-zy="「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」門[ㄇㄣˊ]牌[ㄆㄞˊ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s1-spot-shelf" onclick="exploreStage1('shelf')">
+              <span class="interact-card-title"><i data-lucide="library" aria-hidden="true"></i><span data-zy="書[ㄕㄨ]架[ㄐㄧㄚˋ]與[ㄩˇ]紙[ㄓˇ]本[ㄅㄣˇ]圖[ㄊㄨˊ]書[ㄕㄨ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s1-spot-seat" onclick="exploreStage1('seat')">
+              <span class="interact-card-title"><i data-lucide="armchair" aria-hidden="true"></i><span data-zy="安[ㄢ]靜[ㄐㄧㄥˋ]的[˙ㄉㄜ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]座[ㄗㄨㄛˋ]位[ㄨㄟˋ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s1-spot-counter" onclick="exploreStage1('counter')">
+              <span class="interact-card-title"><i data-lucide="book-marked" aria-hidden="true"></i><span data-zy="借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]服[ㄈㄨˊ]務[ㄨˋ]櫃[ㄍㄨㄟˋ]檯[ㄊㄞˊ]"></span></span>
+            </button>
+          </div>
+
+          <div class="feedback-panel" id="s1-explore-fb" role="status" aria-live="polite" data-zy="點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]上[ㄕㄤˋ]面[ㄇㄧㄢˋ]任[ㄖㄣˋ]意[ㄧˋ]區[ㄑㄩ]域[ㄩˋ]，就[ㄐㄧㄡˋ]會[ㄏㄨㄟˋ]看[ㄎㄢˋ]到[ㄉㄠˋ]介[ㄐㄧㄝˋ]紹[ㄕㄠˋ]喔[ㄛ]！"></div>
+        </div>
+
+        <div class="quiz-box">
+          <h3 class="quiz-heading"><i data-lucide="help-circle" aria-hidden="true"></i><span data-zy="即[ㄐㄧˊ]時[ㄕˊ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]"></span></h3>
+          <p class="quiz-question" data-zy="在[ㄗㄞˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]裡[ㄌㄧˇ]，低[ㄉㄧ]、中[ㄓㄨㄥ]年[ㄋㄧㄢˊ]級[ㄐㄧˊ]小[ㄒㄧㄠˇ]朋[ㄆㄥˊ]友[ㄧㄡˇ]主[ㄓㄨˇ]要[ㄧㄠˋ]怎[ㄗㄣˇ]麼[˙ㄇㄜ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]？又[ㄧㄡˋ]要[ㄧㄠˋ]保[ㄅㄠˇ]持[ㄔˊ]什[ㄕㄣˊ]麼[˙ㄇㄜ]態[ㄊㄞˋ]度[ㄉㄨˋ]呢[˙ㄋㄜ]？"></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" id="q1-a" onclick="answerQuiz(1, 'a')">
+              <span class="opt-letter">A</span>
+              <span data-zy="以[ㄧˇ]紙[ㄓˇ]本[ㄅㄣˇ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]為[ㄨㄟˊ]主[ㄓㄨˇ]，並[ㄅㄧㄥˋ]珍[ㄓㄣ]惜[ㄒㄧˊ]圖[ㄊㄨˊ]書[ㄕㄨ]、喜[ㄒㄧˇ]愛[ㄞˋ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q1-b" onclick="answerQuiz(1, 'b')">
+              <span class="opt-letter">B</span>
+              <span data-zy="在[ㄗㄞˋ]書[ㄕㄨ]架[ㄐㄧㄚˋ]旁[ㄆㄤˊ]大[ㄉㄚˋ]聲[ㄕㄥ]奔[ㄅㄣ]跑[ㄆㄠˇ]，把[ㄅㄚˇ]書[ㄕㄨ]本[ㄅㄣˇ]隨[ㄙㄨㄟˊ]便[ㄅㄧㄢˋ]折[ㄓㄜˊ]起[ㄑㄧˇ]來[ㄌㄞˊ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q1-c" onclick="answerQuiz(1, 'c')">
+              <span class="opt-letter">C</span>
+              <span data-zy="圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]只[ㄓˇ]是[ㄕˋ]放[ㄈㄤˋ]書[ㄕㄨ]包[ㄅㄠ]和[ㄏㄢˋ]玩[ㄨㄢˊ]鬼[ㄍㄨㄟˇ]抓[ㄓㄨㄚ]人[ㄖㄣˊ]的[˙ㄉㄜ]地[ㄉㄧˋ]方[ㄈㄤ]。"></span>
+            </button>
+          </div>
+          <div class="feedback-panel hidden" id="q1-fb" role="status" aria-live="polite"></div>
+          <div class="stage-next-row">
+            <button type="button" class="btn btn-primary btn-sm hidden" id="next-1" onclick="jumpToStage('stage-2')">
+              <span data-zy="前[ㄑㄧㄢˊ]往[ㄨㄤˇ]第[ㄉㄧˋ]2關[ㄍㄨㄢ]"></span>
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           STAGE 2: 找出圖書館位置
+           =============================================================== -->
+      <section id="stage-2" class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title-group">
+            <div class="stage-meta-row">
+              <span class="stage-num" data-zy="第[ㄉㄧˋ]2關[ㄍㄨㄢ]"></span>
+              <span class="status-badge" id="status-2" data-zy="準[ㄓㄨㄣˇ]備[ㄅㄟˋ]挑[ㄊㄧㄠ]戰[ㄓㄢˋ]"></span>
+            </div>
+            <h2 class="stage-heading" data-zy="找[ㄓㄠˇ]出[ㄔㄨ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]位[ㄨㄟˋ]置[ㄓˋ]"></h2>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakSection('stage-2', this)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span data-zy="聽[ㄊㄧㄥ]這[ㄓㄜˋ]關[ㄍㄨㄢ]"></span>
+          </button>
+        </div>
+
+        <div class="stage-explain" data-zy="說[ㄕㄨㄛ]一[ㄧ]說[ㄕㄨㄛ]，圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]在[ㄗㄞˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]的[˙ㄉㄜ]哪[ㄋㄚˇ]一[ㄧ]個[ㄍㄜˋ]位[ㄨㄟˋ]置[ㄓˋ]呢[˙ㄋㄜ]？每[ㄇㄟˇ]間[ㄐㄧㄢ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]的[˙ㄉㄜ]教[ㄐㄧㄠˋ]室[ㄕˋ]和[ㄏㄢˋ]各[ㄍㄜˋ]處[ㄔㄨˋ]室[ㄕˋ]位[ㄨㄟˋ]置[ㄓˋ]不[ㄅㄨˋ]太[ㄊㄞˋ]一[ㄧ]樣[ㄧㄤˋ]。只[ㄓˇ]要[ㄧㄠˋ]看[ㄎㄢˋ]懂[ㄉㄨㄥˇ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]各[ㄍㄜˋ]處[ㄔㄨˋ]室[ㄕˋ]的[˙ㄉㄜ]方[ㄈㄤ]向[ㄒㄧㄤˋ]，並[ㄅㄧㄥˋ]尋[ㄒㄩㄣˊ]找[ㄓㄠˇ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」的[˙ㄉㄜ]標[ㄅㄧㄠ]示[ㄕˋ]，就[ㄐㄧㄡˋ]能[ㄋㄥˊ]找[ㄓㄠˇ]到[ㄉㄠˋ]它[ㄊㄚ]喔[ㄛ]！"></div>
+
+        <div class="interact-box">
+          <p class="interact-prompt">
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <span data-zy="請[ㄑㄧㄥˇ]在[ㄗㄞˋ]校[ㄒㄧㄠˋ]園[ㄩㄢˊ]探[ㄊㄢˋ]險[ㄒㄧㄢˇ]圖[ㄊㄨˊ]中[ㄓㄨㄥ]，找[ㄓㄠˇ]出[ㄔㄨ]並[ㄅㄧㄥˋ]點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」的[˙ㄉㄜ]位[ㄨㄟˋ]置[ㄓˋ]！"></span>
+          </p>
+
+          <div class="svg-stage-wrap">
+            <svg class="svg-scene" viewBox="0 0 720 220" aria-hidden="true">
+              <rect x="10" y="10" width="700" height="200" rx="20" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="3"/>
+              <!-- Path connecting school areas -->
+              <path d="M110 110 L610 110" stroke="var(--outline-variant)" stroke-width="10" stroke-linecap="round" stroke-dasharray="12 10"/>
+              <!-- Classroom -->
+              <rect x="35" y="45" width="140" height="130" rx="16" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="3"/>
+              <text x="105" y="102" text-anchor="middle" fill="var(--on-surface)" font-size="18" font-weight="800">教室</text>
+              <text x="105" y="130" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13" font-weight="600">上課的地方</text>
+              <!-- Offices -->
+              <rect x="200" y="45" width="140" height="130" rx="16" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="3"/>
+              <text x="270" y="102" text-anchor="middle" fill="var(--on-surface)" font-size="18" font-weight="800">各處室</text>
+              <text x="270" y="130" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13" font-weight="600">老師辦公處</text>
+              <!-- Library -->
+              <rect x="365" y="38" width="155" height="144" rx="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="4"/>
+              <rect x="392" y="24" width="100" height="28" rx="14" fill="var(--primary)"/>
+              <text x="442" y="43" text-anchor="middle" fill="var(--on-primary)" font-size="14" font-weight="800">圖書館</text>
+              <text x="442" y="108" text-anchor="middle" fill="var(--on-surface)" font-size="18" font-weight="900">書香小天地</text>
+              <text x="442" y="136" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">看書、借書</text>
+              <!-- Playground -->
+              <rect x="545" y="45" width="140" height="130" rx="16" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="3"/>
+              <text x="615" y="102" text-anchor="middle" fill="var(--on-surface)" font-size="18" font-weight="800">操場</text>
+              <text x="615" y="130" text-anchor="middle" fill="var(--on-surface-variant)" font-size="13" font-weight="600">跑步運動區</text>
+            </svg>
+          </div>
+
+          <div class="choice-grid">
+            <button type="button" class="interact-card" id="s2-place-class" onclick="exploreStage2('class')">
+              <span class="interact-card-title"><i data-lucide="school" aria-hidden="true"></i><span data-zy="教[ㄐㄧㄠˋ]室[ㄕˋ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s2-place-office" onclick="exploreStage2('office')">
+              <span class="interact-card-title"><i data-lucide="building-2" aria-hidden="true"></i><span data-zy="各[ㄍㄜˋ]處[ㄔㄨˋ]室[ㄕˋ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s2-place-library" onclick="exploreStage2('library')">
+              <span class="interact-card-title"><i data-lucide="book-open" aria-hidden="true"></i><span data-zy="圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s2-place-field" onclick="exploreStage2('field')">
+              <span class="interact-card-title"><i data-lucide="sun" aria-hidden="true"></i><span data-zy="操[ㄘㄠ]場[ㄔㄤˇ]"></span></span>
+            </button>
+          </div>
+
+          <div class="feedback-panel" id="s2-explore-fb" role="status" aria-live="polite" data-zy="請[ㄑㄧㄥˇ]點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]看[ㄎㄢˋ]看[ㄎㄢˋ]，找[ㄓㄠˇ]出[ㄔㄨ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」在[ㄗㄞˋ]哪[ㄋㄚˇ]裡[ㄌㄧˇ]！"></div>
+
+          <div style="display: grid; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <p class="interact-prompt" style="font-size: var(--body-size);">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span data-zy="想[ㄒㄧㄤˇ]一[ㄧ]想[ㄒㄧㄤˇ]，你[ㄋㄧˇ]們[˙ㄇㄣ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]的[˙ㄉㄜ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]在[ㄗㄞˋ]哪[ㄋㄚˇ]裡[ㄌㄧˇ]呢[˙ㄋㄜ]？"></span>
+            </p>
+            <div class="control-bar">
+              <button type="button" class="btn btn-outline btn-sm" id="s2-my-1f" onclick="pickMySchoolFloor('1f')"><span data-zy="一[ㄧ]樓[ㄌㄡˊ]"></span></button>
+              <button type="button" class="btn btn-outline btn-sm" id="s2-my-2f" onclick="pickMySchoolFloor('2f')"><span data-zy="二[ㄦˋ]樓[ㄌㄡˊ]"></span></button>
+              <button type="button" class="btn btn-outline btn-sm" id="s2-my-3f" onclick="pickMySchoolFloor('3f')"><span data-zy="三[ㄙㄢ]樓[ㄌㄡˊ]以[ㄧˇ]上[ㄕㄤˋ]"></span></button>
+              <button type="button" class="btn btn-outline btn-sm" id="s2-my-other" onclick="pickMySchoolFloor('other')"><span data-zy="其[ㄑㄧˊ]他[ㄊㄚ]棟[ㄉㄨㄥˋ]或[ㄏㄨㄛˋ]處[ㄔㄨˋ]室[ㄕˋ]旁[ㄆㄤˊ]"></span></button>
+            </div>
+            <div class="feedback-panel hidden" id="s2-my-fb" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <h3 class="quiz-heading"><i data-lucide="help-circle" aria-hidden="true"></i><span data-zy="即[ㄐㄧˊ]時[ㄕˊ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]"></span></h3>
+          <p class="quiz-question" data-zy="小[ㄒㄧㄠˇ]明[ㄇㄧㄥˊ]想[ㄒㄧㄤˇ]在[ㄗㄞˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]找[ㄓㄠˇ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]，哪[ㄋㄚˇ]一[ㄧ]個[ㄍㄜˋ]做[ㄗㄨㄛˋ]法[ㄈㄚˇ]最[ㄗㄨㄟˋ]正[ㄓㄥˋ]確[ㄑㄩㄝˋ]？"></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" id="q2-a" onclick="answerQuiz(2, 'a')">
+              <span class="opt-letter">A</span>
+              <span data-zy="認[ㄖㄣˋ]識[ㄕˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]各[ㄍㄜˋ]處[ㄔㄨˋ]室[ㄕˋ]的[˙ㄉㄜ]位[ㄨㄟˋ]置[ㄓˋ]，並[ㄅㄧㄥˋ]尋[ㄒㄩㄣˊ]找[ㄓㄠˇ]寫[ㄒㄧㄝˇ]著[˙ㄓㄜ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」的[˙ㄉㄜ]標[ㄅㄧㄠ]示[ㄕˋ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q2-b" onclick="answerQuiz(2, 'b')">
+              <span class="opt-letter">B</span>
+              <span data-zy="不[ㄅㄨˋ]看[ㄎㄢˋ]標[ㄅㄧㄠ]示[ㄕˋ]牌[ㄆㄞˊ]，隨[ㄙㄨㄟˊ]便[ㄅㄧㄢˋ]推[ㄊㄨㄟ]開[ㄎㄞ]任[ㄖㄣˋ]何[ㄏㄜˊ]一[ㄧ]間[ㄐㄧㄢ]教[ㄐㄧㄠˋ]室[ㄕˋ]的[˙ㄉㄜ]門[ㄇㄣˊ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q2-c" onclick="answerQuiz(2, 'c')">
+              <span class="opt-letter">C</span>
+              <span data-zy="直[ㄓˊ]接[ㄐㄧㄝ]走[ㄗㄡˇ]出[ㄔㄨ]校[ㄒㄧㄠˋ]門[ㄇㄣˊ]口[ㄎㄡˇ]回[ㄏㄨㄟˊ]家[ㄐㄧㄚ]。"></span>
+            </button>
+          </div>
+          <div class="feedback-panel hidden" id="q2-fb" role="status" aria-live="polite"></div>
+          <div class="stage-next-row">
+            <button type="button" class="btn btn-primary btn-sm hidden" id="next-2" onclick="jumpToStage('stage-3')">
+              <span data-zy="前[ㄑㄧㄢˊ]往[ㄨㄤˇ]第[ㄉㄧˋ]3關[ㄍㄨㄢ]"></span>
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           STAGE 3: 認識圖書館志工與稱呼
+           =============================================================== -->
+      <section id="stage-3" class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title-group">
+            <div class="stage-meta-row">
+              <span class="stage-num" data-zy="第[ㄉㄧˋ]3關[ㄍㄨㄢ]"></span>
+              <span class="status-badge" id="status-3" data-zy="準[ㄓㄨㄣˇ]備[ㄅㄟˋ]挑[ㄊㄧㄠ]戰[ㄓㄢˋ]"></span>
+            </div>
+            <h2 class="stage-heading" data-zy="認[ㄖㄣˋ]識[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]志[ㄓˋ]工[ㄍㄨㄥ]與[ㄩˇ]稱[ㄔㄥ]呼[ㄏㄨ]"></h2>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakSection('stage-3', this)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span data-zy="聽[ㄊㄧㄥ]這[ㄓㄜˋ]關[ㄍㄨㄢ]"></span>
+          </button>
+        </div>
+
+        <div class="stage-explain" data-zy="小[ㄒㄧㄠˇ]朋[ㄆㄥˊ]友[ㄧㄡˇ]，除[ㄔㄨˊ]了[˙ㄌㄜ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]老[ㄌㄠˇ]師[ㄕ]之[ㄓ]外[ㄨㄞˋ]，學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]還[ㄏㄞˊ]有[ㄧㄡˇ]一[ㄧ]群[ㄑㄩㄣˊ]協[ㄒㄧㄝˊ]助[ㄓㄨˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]的[˙ㄉㄜ]人[ㄖㄣˊ]員[ㄩㄢˊ]喔[ㄛ]！我[ㄨㄛˇ]們[˙ㄇㄣ]可[ㄎㄜˇ]以[ㄧˇ]親[ㄑㄧㄣ]切[ㄑㄧㄝˋ]地[˙ㄉㄜ]叫[ㄐㄧㄠˋ]她[ㄊㄚ]們[˙ㄇㄣ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]」、「圖[ㄊㄨˊ]書[ㄕㄨ]阿[ㄚ]姨[ㄧˊ]」、「志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]」或[ㄏㄨㄛˋ]「圖[ㄊㄨˊ]書[ㄕㄨ]媽[ㄇㄚ]媽[˙ㄇㄚ]」。"></div>
+
+        <div class="interact-box">
+          <p class="interact-prompt">
+            <i data-lucide="users" aria-hidden="true"></i>
+            <span data-zy="點[ㄉㄧㄢˇ]一[ㄧ]點[ㄉㄧㄢˇ]下[ㄒㄧㄚˋ]面[ㄇㄧㄢˋ]的[˙ㄉㄜ]人[ㄖㄣˊ]員[ㄩㄢˊ]名[ㄇㄧㄥˊ]牌[ㄆㄞˊ]，認[ㄖㄣˋ]識[ㄕˋ]在[ㄗㄞˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]為[ㄨㄟˋ]大[ㄉㄚˋ]家[ㄐㄧㄚ]服[ㄈㄨˊ]務[ㄨˋ]的[˙ㄉㄜ]人[ㄖㄣˊ]！"></span>
+          </p>
+
+          <div class="choice-grid">
+            <button type="button" class="interact-card" id="s3-role-teacher" onclick="exploreStage3('teacher')">
+              <span class="interact-card-title"><i data-lucide="graduation-cap" aria-hidden="true"></i><span data-zy="圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]老[ㄌㄠˇ]師[ㄕ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s3-role-aunt" onclick="exploreStage3('aunt')">
+              <span class="interact-card-title"><i data-lucide="smile" aria-hidden="true"></i><span data-zy="圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]／圖[ㄊㄨˊ]書[ㄕㄨ]阿[ㄚ]姨[ㄧˊ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s3-role-mom" onclick="exploreStage3('mom')">
+              <span class="interact-card-title"><i data-lucide="heart-handshake" aria-hidden="true"></i><span data-zy="志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]／圖[ㄊㄨˊ]書[ㄕㄨ]媽[ㄇㄚ]媽[˙ㄇㄚ]"></span></span>
+            </button>
+          </div>
+
+          <div class="feedback-panel" id="s3-explore-fb" role="status" aria-live="polite" data-zy="點[ㄉㄧㄢˇ]點[ㄉㄧㄢˇ]每[ㄇㄟˇ]張[ㄓㄤ]名[ㄇㄧㄥˊ]牌[ㄆㄞˊ]，認[ㄖㄣˋ]識[ㄕˋ]他[ㄊㄚ]們[˙ㄇㄣ]吧[˙ㄅㄚ]！"></div>
+        </div>
+
+        <div class="quiz-box">
+          <h3 class="quiz-heading"><i data-lucide="help-circle" aria-hidden="true"></i><span data-zy="即[ㄐㄧˊ]時[ㄕˊ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]"></span></h3>
+          <p class="quiz-question" data-zy="在[ㄗㄞˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]裡[ㄌㄧˇ]，除[ㄔㄨˊ]了[˙ㄌㄜ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]老[ㄌㄠˇ]師[ㄕ]，還[ㄏㄞˊ]有[ㄧㄡˇ]一[ㄧ]群[ㄑㄩㄣˊ]來[ㄌㄞˊ]協[ㄒㄧㄝˊ]助[ㄓㄨˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]的[˙ㄉㄜ]人[ㄖㄣˊ]員[ㄩㄢˊ]，我[ㄨㄛˇ]們[˙ㄇㄣ]可[ㄎㄜˇ]以[ㄧˇ]怎[ㄗㄣˇ]麼[˙ㄇㄜ]稱[ㄔㄥ]呼[ㄏㄨ]她[ㄊㄚ]們[˙ㄇㄣ]？"></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" id="q3-a" onclick="answerQuiz(3, 'a')">
+              <span class="opt-letter">A</span>
+              <span data-zy="圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]或[ㄏㄨㄛˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]（圖[ㄊㄨˊ]書[ㄕㄨ]媽[ㄇㄚ]媽[˙ㄇㄚ]）。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q3-b" onclick="answerQuiz(3, 'b')">
+              <span class="opt-letter">B</span>
+              <span data-zy="公[ㄍㄨㄥ]車[ㄔㄜ]司[ㄙ]機[ㄐㄧ]叔[ㄕㄨˊ]叔[˙ㄕㄨ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q3-c" onclick="answerQuiz(3, 'c')">
+              <span class="opt-letter">C</span>
+              <span data-zy="不[ㄅㄨˋ]叫[ㄐㄧㄠˋ]稱[ㄔㄥ]呼[ㄏㄨ]，直[ㄓˊ]接[ㄐㄧㄝ]大[ㄉㄚˋ]喊[ㄏㄢˇ]「喂[ㄨㄟˋ]」。"></span>
+            </button>
+          </div>
+          <div class="feedback-panel hidden" id="q3-fb" role="status" aria-live="polite"></div>
+          <div class="stage-next-row">
+            <button type="button" class="btn btn-primary btn-sm hidden" id="next-3" onclick="jumpToStage('stage-4')">
+              <span data-zy="前[ㄑㄧㄢˊ]往[ㄨㄤˇ]第[ㄉㄧˋ]4關[ㄍㄨㄢ]"></span>
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           STAGE 4: 瞭解志工幫忙借還書／整理書／布置圖書館三項工作
+           =============================================================== -->
+      <section id="stage-4" class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title-group">
+            <div class="stage-meta-row">
+              <span class="stage-num" data-zy="第[ㄉㄧˋ]4關[ㄍㄨㄢ]"></span>
+              <span class="status-badge" id="status-4" data-zy="準[ㄓㄨㄣˇ]備[ㄅㄟˋ]挑[ㄊㄧㄠ]戰[ㄓㄢˋ]"></span>
+            </div>
+            <h2 class="stage-heading" data-zy="瞭[ㄌㄧㄠˇ]解[ㄐㄧㄝˇ]志[ㄓˋ]工[ㄍㄨㄥ]幫[ㄅㄤ]忙[ㄇㄤˊ]的[˙ㄉㄜ]三[ㄙㄢ]項[ㄒㄧㄤˋ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]"></h2>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakSection('stage-4', this)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span data-zy="聽[ㄊㄧㄥ]這[ㄓㄜˋ]關[ㄍㄨㄢ]"></span>
+          </button>
+        </div>
+
+        <div class="stage-explain" data-zy="圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]和[ㄏㄢˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]非[ㄈㄟ]常[ㄔㄤˊ]辛[ㄒㄧㄣ]苦[ㄎㄨˇ]！她[ㄊㄚ]們[˙ㄇㄣ]在[ㄗㄞˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]裡[ㄌㄧˇ]會[ㄏㄨㄟˋ]幫[ㄅㄤ]大[ㄉㄚˋ]家[ㄐㄧㄚ]做[ㄗㄨㄛˋ]這[ㄓㄜˋ]三[ㄙㄢ]項[ㄒㄧㄤˋ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]：幫[ㄅㄤ]忙[ㄇㄤˊ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]、整[ㄓㄥˇ]理[ㄌㄧˇ]書[ㄕㄨ]，還[ㄏㄞˊ]有[ㄧㄡˇ]布[ㄅㄨˋ]置[ㄓˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]。我[ㄨㄛˇ]們[˙ㄇㄣ]要[ㄧㄠˋ]學[ㄒㄩㄝˊ]會[ㄏㄨㄟˋ]感[ㄍㄢˇ]謝[ㄒㄧㄝˋ]她[ㄊㄚ]們[˙ㄇㄣ]的[˙ㄉㄜ]付[ㄈㄨˋ]出[ㄔㄨ]喔[ㄛ]！"></div>
+
+        <div class="interact-box">
+          <p class="interact-prompt">
+            <i data-lucide="briefcase" aria-hidden="true"></i>
+            <span data-zy="點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]下[ㄒㄧㄚˋ]面[ㄇㄧㄢˋ]三[ㄙㄢ]項[ㄒㄧㄤˋ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]，一[ㄧ]起[ㄑㄧˇ]體[ㄊㄧˇ]驗[ㄧㄢˋ]志[ㄓˋ]工[ㄍㄨㄥ]阿[ㄚ]姨[ㄧˊ]有[ㄧㄡˇ]多[ㄉㄨㄛ]辛[ㄒㄧㄣ]苦[ㄎㄨˇ]！"></span>
+          </p>
+
+          <div class="choice-grid">
+            <button type="button" class="interact-card" id="s4-job-borrow" onclick="exploreStage4('borrow')">
+              <span class="interact-card-title"><i data-lucide="scan-barcode" aria-hidden="true"></i><span data-zy="1. 幫[ㄅㄤ]忙[ㄇㄤˊ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s4-job-sort" onclick="exploreStage4('sort')">
+              <span class="interact-card-title"><i data-lucide="layers" aria-hidden="true"></i><span data-zy="2. 整[ㄓㄥˇ]理[ㄌㄧˇ]書[ㄕㄨ]本[ㄅㄣˇ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s4-job-decor" onclick="exploreStage4('decor')">
+              <span class="interact-card-title"><i data-lucide="palette" aria-hidden="true"></i><span data-zy="3. 布[ㄅㄨˋ]置[ㄓˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]"></span></span>
+            </button>
+          </div>
+
+          <div class="feedback-panel" id="s4-explore-fb" role="status" aria-live="polite" data-zy="試[ㄕˋ]著[˙ㄓㄜ]把[ㄅㄚˇ]三[ㄙㄢ]項[ㄒㄧㄤˋ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]都[ㄉㄡ]點[ㄉㄧㄢˇ]過[ㄍㄨㄛˋ]一[ㄧ]次[ㄘˋ]吧[˙ㄅㄚ]！"></div>
+        </div>
+
+        <div class="quiz-box">
+          <h3 class="quiz-heading"><i data-lucide="help-circle" aria-hidden="true"></i><span data-zy="即[ㄐㄧˊ]時[ㄕˊ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]"></span></h3>
+          <p class="quiz-question" data-zy="下[ㄒㄧㄚˋ]面[ㄇㄧㄢˋ]哪[ㄋㄚˇ]一[ㄧ]組[ㄗㄨˇ]全[ㄑㄩㄢˊ]部[ㄅㄨˋ]都[ㄉㄡ]是[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]和[ㄏㄢˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]在[ㄗㄞˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]裡[ㄌㄧˇ]的[˙ㄉㄜ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]？"></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" id="q4-a" onclick="answerQuiz(4, 'a')">
+              <span class="opt-letter">A</span>
+              <span data-zy="幫[ㄅㄤ]忙[ㄇㄤˊ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]、整[ㄓㄥˇ]理[ㄌㄧˇ]書[ㄕㄨ]、布[ㄅㄨˋ]置[ㄓˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q4-b" onclick="answerQuiz(4, 'b')">
+              <span class="opt-letter">B</span>
+              <span data-zy="幫[ㄅㄤ]小[ㄒㄧㄠˇ]朋[ㄆㄥˊ]友[ㄧㄡˇ]寫[ㄒㄧㄝˇ]國[ㄍㄨㄛˊ]語[ㄩˇ]作[ㄗㄨㄛˋ]業[ㄧㄝˋ]和[ㄏㄢˋ]考[ㄎㄠˇ]數[ㄕㄨˋ]學[ㄒㄩㄝˊ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q4-c" onclick="answerQuiz(4, 'c')">
+              <span class="opt-letter">C</span>
+              <span data-zy="在[ㄗㄞˋ]操[ㄘㄠ]場[ㄔㄤˇ]吹[ㄔㄨㄟ]哨[ㄕㄠˋ]子[˙ㄗ]比[ㄅㄧˇ]賽[ㄙㄞˋ]跑[ㄆㄠˇ]步[ㄅㄨˋ]。"></span>
+            </button>
+          </div>
+          <div class="feedback-panel hidden" id="q4-fb" role="status" aria-live="polite"></div>
+          <div class="stage-next-row">
+            <button type="button" class="btn btn-primary btn-sm hidden" id="next-4" onclick="jumpToStage('stage-5')">
+              <span data-zy="前[ㄑㄧㄢˊ]往[ㄨㄤˇ]第[ㄉㄧˋ]5關[ㄍㄨㄢ]"></span>
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           STAGE 5: 對服務人員問「好」與借還書說「謝謝」的禮儀
+           =============================================================== -->
+      <section id="stage-5" class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title-group">
+            <div class="stage-meta-row">
+              <span class="stage-num" data-zy="第[ㄉㄧˋ]5關[ㄍㄨㄢ]"></span>
+              <span class="status-badge" id="status-5" data-zy="準[ㄓㄨㄣˇ]備[ㄅㄟˋ]挑[ㄊㄧㄠ]戰[ㄓㄢˋ]"></span>
+            </div>
+            <h2 class="stage-heading" data-zy="對[ㄉㄨㄟˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」與[ㄩˇ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」"></h2>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakSection('stage-5', this)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span data-zy="聽[ㄊㄧㄥ]這[ㄓㄜˋ]關[ㄍㄨㄢ]"></span>
+          </button>
+        </div>
+
+        <div class="stage-explain" data-zy="在[ㄗㄞˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]遇[ㄩˋ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]老[ㄌㄠˇ]師[ㄕ]、圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]或[ㄏㄨㄛˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]時[ㄕˊ]，記[ㄐㄧˋ]得[˙ㄉㄜ]主[ㄓㄨˇ]動[ㄉㄨㄥˋ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]地[˙ㄉㄜ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」；借[ㄐㄧㄝˋ]書[ㄕㄨ]和[ㄏㄢˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]時[ㄕˊ]，也[ㄧㄝˇ]要[ㄧㄠˋ]誠[ㄔㄥˊ]懇[ㄎㄣˇ]地[˙ㄉㄜ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」，感[ㄍㄢˇ]恩[ㄣ]她[ㄊㄚ]們[˙ㄇㄣ]的[˙ㄉㄜ]協[ㄒㄧㄝˊ]助[ㄓㄨˋ]。"></div>
+
+        <div class="interact-box">
+          <p class="interact-prompt">
+            <i data-lucide="message-circle-heart" aria-hidden="true"></i>
+            <span data-zy="禮[ㄌㄧˇ]貌[ㄇㄠˋ]對[ㄉㄨㄟˋ]話[ㄏㄨㄚˋ]小[ㄒㄧㄠˇ]練[ㄌㄧㄢˋ]習[ㄒㄧˊ]：選[ㄒㄩㄢˇ]出[ㄔㄨ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]的[˙ㄉㄜ]話[ㄏㄨㄚˋ]！"></span>
+          </p>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div style="background: var(--surface-container-low); padding: var(--space-md); border-radius: var(--rounded); display: grid; gap: var(--space-sm);">
+              <strong data-zy="情[ㄑㄧㄥˊ]境[ㄐㄧㄥˋ]一[ㄧ]：走[ㄗㄡˇ]進[ㄐㄧㄣˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]，看[ㄎㄢˋ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]或[ㄏㄨㄛˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]時[ㄕˊ]"></strong>
+              <div class="control-bar">
+                <button type="button" class="btn btn-outline btn-sm" id="s5-c1-good" onclick="practiceEtiquette(1, true)">
+                  <span data-zy="「阿[ㄚ]姨[ㄧˊ]好[ㄏㄠˇ]！／志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]好[ㄏㄠˇ]！」"></span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="s5-c1-bad" onclick="practiceEtiquette(1, false)">
+                  <span data-zy="低[ㄉㄧ]頭[ㄊㄡˊ]走[ㄗㄡˇ]過[ㄍㄨㄛˋ]去[ㄑㄩˋ]，什[ㄕㄣˊ]麼[˙ㄇㄜ]都[ㄉㄡ]不[ㄅㄨˋ]說[ㄕㄨㄛ]"></span>
+                </button>
+              </div>
+              <div class="feedback-panel hidden" id="s5-c1-fb" role="status" aria-live="polite"></div>
+            </div>
+
+            <div style="background: var(--surface-container-low); padding: var(--space-md); border-radius: var(--rounded); display: grid; gap: var(--space-sm);">
+              <strong data-zy="情[ㄑㄧㄥˊ]境[ㄐㄧㄥˋ]二[ㄦˋ]：志[ㄓˋ]工[ㄍㄨㄥ]阿[ㄚ]姨[ㄧˊ]幫[ㄅㄤ]你[ㄋㄧˇ]辦[ㄅㄢˋ]好[ㄏㄠˇ]借[ㄐㄧㄝˋ]書[ㄕㄨ]或[ㄏㄨㄛˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]時[ㄕˊ]"></strong>
+              <div class="control-bar">
+                <button type="button" class="btn btn-outline btn-sm" id="s5-c2-good" onclick="practiceEtiquette(2, true)">
+                  <span data-zy="「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]阿[ㄚ]姨[ㄧˊ]！／謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]！」"></span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="s5-c2-bad" onclick="practiceEtiquette(2, false)">
+                  <span data-zy="「快[ㄎㄨㄞˋ]點[ㄉㄧㄢˇ]給[ㄍㄟˇ]我[ㄨㄛˇ]啦[˙ㄌㄚ]！」"></span>
+                </button>
+              </div>
+              <div class="feedback-panel hidden" id="s5-c2-fb" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <h3 class="quiz-heading"><i data-lucide="help-circle" aria-hidden="true"></i><span data-zy="即[ㄐㄧˊ]時[ㄕˊ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]"></span></h3>
+          <p class="quiz-question" data-zy="在[ㄗㄞˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]遇[ㄩˋ]到[ㄉㄠˋ]阿[ㄚ]姨[ㄧˊ]幫[ㄅㄤ]你[ㄋㄧˇ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]時[ㄕˊ]，哪[ㄋㄚˇ]一[ㄧ]個[ㄍㄜˋ]行[ㄒㄧㄥˊ]為[ㄨㄟˊ]最[ㄗㄨㄟˋ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]？"></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" id="q5-a" onclick="answerQuiz(5, 'a')">
+              <span class="opt-letter">A</span>
+              <span data-zy="遇[ㄩˋ]到[ㄉㄠˋ]時[ㄕˊ]微[ㄨㄟˊ]笑[ㄒㄧㄠˋ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」，借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]完[ㄨㄢˊ]成[ㄔㄥˊ]後[ㄏㄡˋ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q5-b" onclick="answerQuiz(5, 'b')">
+              <span class="opt-letter">B</span>
+              <span data-zy="拿[ㄋㄚˊ]了[˙ㄌㄜ]書[ㄕㄨ]直[ㄓˊ]接[ㄐㄧㄝ]轉[ㄓㄨㄢˇ]頭[ㄊㄡˊ]跑[ㄆㄠˇ]走[ㄗㄡˇ]，一[ㄧ]句[ㄐㄩˋ]話[ㄏㄨㄚˋ]都[ㄉㄡ]不[ㄅㄨˋ]說[ㄕㄨㄛ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q5-c" onclick="answerQuiz(5, 'c')">
+              <span class="opt-letter">C</span>
+              <span data-zy="把[ㄅㄚˇ]書[ㄕㄨ]用[ㄩㄥˋ]力[ㄌㄧˋ]丟[ㄉㄧㄡ]在[ㄗㄞˋ]櫃[ㄍㄨㄟˋ]檯[ㄊㄞˊ]上[ㄕㄤˋ]。"></span>
+            </button>
+          </div>
+          <div class="feedback-panel hidden" id="q5-fb" role="status" aria-live="polite"></div>
+          <div class="stage-next-row">
+            <button type="button" class="btn btn-primary btn-sm hidden" id="next-5" onclick="jumpToStage('stage-6')">
+              <span data-zy="前[ㄑㄧㄢˊ]往[ㄨㄤˇ]第[ㄉㄧˋ]6關[ㄍㄨㄢ]"></span>
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           STAGE 6: 實踐到圖書館借書
+           =============================================================== -->
+      <section id="stage-6" class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title-group">
+            <div class="stage-meta-row">
+              <span class="stage-num" data-zy="第[ㄉㄧˋ]6關[ㄍㄨㄢ]"></span>
+              <span class="status-badge" id="status-6" data-zy="準[ㄓㄨㄣˇ]備[ㄅㄟˋ]挑[ㄊㄧㄠ]戰[ㄓㄢˋ]"></span>
+            </div>
+            <h2 class="stage-heading" data-zy="實[ㄕˊ]踐[ㄐㄧㄢˋ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]借[ㄐㄧㄝˋ]書[ㄕㄨ]"></h2>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakSection('stage-6', this)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span data-zy="聽[ㄊㄧㄥ]這[ㄓㄜˋ]關[ㄍㄨㄢ]"></span>
+          </button>
+        </div>
+
+        <div class="stage-explain" data-zy="現[ㄒㄧㄢˋ]在[ㄗㄞˋ]我[ㄨㄛˇ]們[˙ㄇㄣ]要[ㄧㄠˋ]練[ㄌㄧㄢˋ]習[ㄒㄧˊ]實[ㄕˊ]際[ㄐㄧˋ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]借[ㄐㄧㄝˋ]書[ㄕㄨ]囉[˙ㄌㄛ]！記[ㄐㄧˋ]得[˙ㄉㄜ]帶[ㄉㄞˋ]好[ㄏㄠˇ]借[ㄐㄧㄝˋ]書[ㄕㄨ]證[ㄓㄥˋ]（或[ㄏㄨㄛˋ]記[ㄐㄧˋ]住[ㄓㄨˋ]自[ㄗˋ]己[ㄐㄧˇ]的[˙ㄉㄜ]班[ㄅㄢ]級[ㄐㄧˊ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]），挑[ㄊㄧㄠ]選[ㄒㄩㄢˇ]喜[ㄒㄧˇ]歡[ㄏㄨㄢ]的[˙ㄉㄜ]紙[ㄓˇ]本[ㄅㄣˇ]圖[ㄊㄨˊ]書[ㄕㄨ]，到[ㄉㄠˋ]櫃[ㄍㄨㄟˋ]檯[ㄊㄞˊ]向[ㄒㄧㄤˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」並[ㄅㄧㄥˋ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」，開[ㄎㄞ]心[ㄒㄧㄣ]把[ㄅㄚˇ]書[ㄕㄨ]借[ㄐㄧㄝˋ]回[ㄏㄨㄟˊ]家[ㄐㄧㄚ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]！"></div>
+
+        <div class="interact-box">
+          <p class="interact-prompt">
+            <i data-lucide="list-ordered" aria-hidden="true"></i>
+            <span data-zy="請[ㄑㄧㄥˇ]照[ㄓㄠˋ]順[ㄕㄨㄣˋ]序[ㄒㄩˋ]從[ㄘㄨㄥˊ]1到[ㄉㄠˋ]4點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]，完[ㄨㄢˊ]成[ㄔㄥˊ]借[ㄐㄧㄝˋ]書[ㄕㄨ]模[ㄇㄛˊ]擬[ㄋㄧˇ]！"></span>
+          </p>
+
+          <div class="choice-grid">
+            <button type="button" class="interact-card" id="s6-step-2" onclick="clickBorrowStep(2)">
+              <span class="interact-card-title"><span class="step-badge">?</span><span data-zy="挑[ㄊㄧㄠ]選[ㄒㄩㄢˇ]喜[ㄒㄧˇ]歡[ㄏㄨㄢ]的[˙ㄉㄜ]紙[ㄓˇ]本[ㄅㄣˇ]圖[ㄊㄨˊ]書[ㄕㄨ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s6-step-4" onclick="clickBorrowStep(4)">
+              <span class="interact-card-title"><span class="step-badge">?</span><span data-zy="拿[ㄋㄚˊ]到[ㄉㄠˋ]書[ㄕㄨ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」，珍[ㄓㄣ]惜[ㄒㄧˊ]圖[ㄊㄨˊ]書[ㄕㄨ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s6-step-1" onclick="clickBorrowStep(1)">
+              <span class="interact-card-title"><span class="step-badge">?</span><span data-zy="帶[ㄉㄞˋ]借[ㄐㄧㄝˋ]書[ㄕㄨ]證[ㄓㄥˋ]或[ㄏㄨㄛˋ]記[ㄐㄧˋ]好[ㄏㄠˇ]班[ㄅㄢ]級[ㄐㄧˊ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]"></span></span>
+            </button>
+            <button type="button" class="interact-card" id="s6-step-3" onclick="clickBorrowStep(3)">
+              <span class="interact-card-title"><span class="step-badge">?</span><span data-zy="到[ㄉㄠˋ]櫃[ㄍㄨㄟˋ]檯[ㄊㄞˊ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」，請[ㄑㄧㄥˇ]人[ㄖㄣˊ]員[ㄩㄢˊ]幫[ㄅㄤ]忙[ㄇㄤˊ]借[ㄐㄧㄝˋ]書[ㄕㄨ]"></span></span>
+            </button>
+          </div>
+
+          <div class="feedback-panel" id="s6-explore-fb" role="status" aria-live="polite" data-zy="先[ㄒㄧㄢ]找[ㄓㄠˇ]出[ㄔㄨ]「第[ㄉㄧˋ]一[ㄧ]步[ㄅㄨˋ]」應[ㄧㄥ]該[ㄍㄞ]準[ㄓㄨㄣˇ]備[ㄅㄟˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]呢[˙ㄋㄜ]？"></div>
+        </div>
+
+        <div class="quiz-box">
+          <h3 class="quiz-heading"><i data-lucide="help-circle" aria-hidden="true"></i><span data-zy="即[ㄐㄧˊ]時[ㄕˊ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]"></span></h3>
+          <p class="quiz-question" data-zy="小[ㄒㄧㄠˇ]華[ㄏㄨㄚˊ]想[ㄒㄧㄤˇ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]借[ㄐㄧㄝˋ]書[ㄕㄨ]，下[ㄒㄧㄚˋ]面[ㄇㄧㄢˋ]哪[ㄋㄚˇ]一[ㄧ]個[ㄍㄜˋ]做[ㄗㄨㄛˋ]法[ㄈㄚˇ]才[ㄘㄞˊ]對[ㄉㄨㄟˋ]？"></p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" id="q6-a" onclick="answerQuiz(6, 'a')">
+              <span class="opt-letter">A</span>
+              <span data-zy="帶[ㄉㄞˋ]借[ㄐㄧㄝˋ]書[ㄕㄨ]證[ㄓㄥˋ]或[ㄏㄨㄛˋ]報[ㄅㄠˋ]班[ㄅㄢ]級[ㄐㄧˊ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]、選[ㄒㄩㄢˇ]好[ㄏㄠˇ]紙[ㄓˇ]本[ㄅㄣˇ]書[ㄕㄨ]，對[ㄉㄨㄟˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]問[ㄨㄣˋ]好[ㄏㄠˇ]並[ㄅㄧㄥˋ]說[ㄕㄨㄛ]謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q6-b" onclick="answerQuiz(6, 'b')">
+              <span class="opt-letter">B</span>
+              <span data-zy="不[ㄅㄨˋ]用[ㄩㄥˋ]借[ㄐㄧㄝˋ]書[ㄕㄨ]證[ㄓㄥˋ]也[ㄧㄝˇ]不[ㄅㄨˋ]告[ㄍㄠˋ]訴[ㄙㄨˋ]任[ㄖㄣˋ]何[ㄏㄜˊ]人[ㄖㄣˊ]，直[ㄓˊ]接[ㄐㄧㄝ]把[ㄅㄚˇ]書[ㄕㄨ]塞[ㄙㄞ]進[ㄐㄧㄣˋ]書[ㄕㄨ]包[ㄅㄠ]。"></span>
+            </button>
+            <button type="button" class="quiz-opt" id="q6-c" onclick="answerQuiz(6, 'c')">
+              <span class="opt-letter">C</span>
+              <span data-zy="借[ㄐㄧㄝˋ]書[ㄕㄨ]回[ㄏㄨㄟˊ]家[ㄐㄧㄚ]只[ㄓˇ]放[ㄈㄤˋ]著[˙ㄓㄜ]積[ㄐㄧ]灰[ㄏㄨㄟ]塵[ㄔㄣˊ]，完[ㄨㄢˊ]全[ㄑㄩㄢˊ]不[ㄅㄨˋ]看[ㄎㄢˋ]。"></span>
+            </button>
+          </div>
+          <div class="feedback-panel hidden" id="q6-fb" role="status" aria-live="polite"></div>
+          <div class="stage-next-row">
+            <button type="button" class="btn btn-primary btn-sm hidden" id="next-6" onclick="jumpToStage('stage-final')">
+              <span data-zy="前[ㄑㄧㄢˊ]往[ㄨㄤˇ]總[ㄗㄨㄥˇ]任[ㄖㄣˋ]務[ㄨˋ]與[ㄩˇ]證[ㄓㄥˋ]書[ㄕㄨ]"></span>
+              <i data-lucide="arrow-down" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           FINAL STAGE: 自我檢核、真實生活總任務與通關證書
+           =============================================================== -->
+      <section id="stage-final" class="stage-card">
+        <div class="stage-head">
+          <div class="stage-title-group">
+            <div class="stage-meta-row">
+              <span class="stage-num" data-zy="最[ㄗㄨㄟˋ]後[ㄏㄡˋ]總[ㄗㄨㄥˇ]挑[ㄊㄧㄠ]戰[ㄓㄢˋ]"></span>
+              <span class="status-badge" id="status-final" data-zy="領[ㄌㄧㄥˇ]取[ㄑㄩˇ]證[ㄓㄥˋ]書[ㄕㄨ]"></span>
+            </div>
+            <h2 class="stage-heading" data-zy="自[ㄗˋ]我[ㄨㄛˇ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]、生[ㄕㄥ]活[ㄏㄨㄛˊ]總[ㄗㄨㄥˇ]任[ㄖㄣˋ]務[ㄨˋ]與[ㄩˇ]證[ㄓㄥˋ]書[ㄕㄨ]"></h2>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakSection('stage-final', this)">
+            <i data-lucide="volume-2" aria-hidden="true"></i>
+            <span data-zy="聽[ㄊㄧㄥ]這[ㄓㄜˋ]段[ㄉㄨㄢˋ]"></span>
+          </button>
+        </div>
+
+        <!-- Self Check -->
+        <div class="interact-box">
+          <p class="interact-prompt">
+            <i data-lucide="check-square" aria-hidden="true"></i>
+            <span data-zy="一[ㄧ]、小[ㄒㄧㄠˇ]小[ㄒㄧㄠˇ]自[ㄗˋ]我[ㄨㄛˇ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]（點[ㄉㄧㄢˇ]一[ㄧ]點[ㄉㄧㄢˇ]打[ㄉㄚˇ]勾[ㄍㄡ]）"></span>
+          </p>
+          <div class="checklist-grid">
+            <button type="button" class="check-btn" id="self-0" onclick="toggleSelfCheck(0)">
+              <i data-lucide="square" aria-hidden="true"></i>
+              <span data-zy="我[ㄨㄛˇ]知[ㄓ]道[ㄉㄠˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]在[ㄗㄞˋ]哪[ㄋㄚˇ]一[ㄧ]個[ㄍㄜˋ]位[ㄨㄟˋ]置[ㄓˋ]。"></span>
+            </button>
+            <button type="button" class="check-btn" id="self-1" onclick="toggleSelfCheck(1)">
+              <i data-lucide="square" aria-hidden="true"></i>
+              <span data-zy="我[ㄨㄛˇ]認[ㄖㄣˋ]識[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]／志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]，也[ㄧㄝˇ]知[ㄓ]道[ㄉㄠˋ]她[ㄊㄚ]們[˙ㄇㄣ]幫[ㄅㄤ]忙[ㄇㄤˊ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]、整[ㄓㄥˇ]理[ㄌㄧˇ]書[ㄕㄨ]和[ㄏㄢˋ]布[ㄅㄨˋ]置[ㄓˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]。"></span>
+            </button>
+            <button type="button" class="check-btn" id="self-2" onclick="toggleSelfCheck(2)">
+              <i data-lucide="square" aria-hidden="true"></i>
+              <span data-zy="我[ㄨㄛˇ]會[ㄏㄨㄟˋ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]借[ㄐㄧㄝˋ]閱[ㄩㄝˋ]圖[ㄊㄨˊ]書[ㄕㄨ]，對[ㄉㄨㄟˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」與[ㄩˇ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」，並[ㄅㄧㄥˋ]珍[ㄓㄣ]惜[ㄒㄧˊ]圖[ㄊㄨˊ]書[ㄕㄨ]。"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-life Mission -->
+        <div class="interact-box">
+          <p class="interact-prompt">
+            <i data-lucide="footprints" aria-hidden="true"></i>
+            <span data-zy="二[ㄦˋ]、連[ㄌㄧㄢˊ]結[ㄐㄧㄝˊ]真[ㄓㄣ]實[ㄕˊ]生[ㄕㄥ]活[ㄏㄨㄛˊ]的[˙ㄉㄜ]總[ㄗㄨㄥˇ]任[ㄖㄣˋ]務[ㄨˋ]"></span>
+          </p>
+          <div class="stage-explain" style="background: var(--surface-container-low);" data-zy="下[ㄒㄧㄚˋ]次[ㄘˋ]下[ㄒㄧㄚˋ]課[ㄎㄜˋ]或[ㄏㄨㄛˋ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]課[ㄎㄜˋ]，請[ㄑㄧㄥˇ]實[ㄕˊ]際[ㄐㄧˋ]走[ㄗㄡˇ]進[ㄐㄧㄣˋ]你[ㄋㄧˇ]的[˙ㄉㄜ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]：1. 確[ㄑㄩㄝˋ]認[ㄖㄣˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]位[ㄨㄟˋ]置[ㄓˋ]；2. 帶[ㄉㄞˋ]借[ㄐㄧㄝˋ]書[ㄕㄨ]證[ㄓㄥˋ]（或[ㄏㄨㄛˋ]報[ㄅㄠˋ]班[ㄅㄢ]級[ㄐㄧˊ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]）借[ㄐㄧㄝˋ]一[ㄧ]本[ㄅㄣˇ]喜[ㄒㄧˇ]歡[ㄏㄨㄢ]的[˙ㄉㄜ]紙[ㄓˇ]本[ㄅㄣˇ]書[ㄕㄨ]；3. 見[ㄐㄧㄢˋ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]或[ㄏㄨㄛˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]主[ㄓㄨˇ]動[ㄉㄨㄥˋ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」，借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」！"></div>
+          <div>
+            <button type="button" class="btn btn-secondary" id="btn-mission" onclick="acceptMission()">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span data-zy="我[ㄨㄛˇ]準[ㄓㄨㄣˇ]備[ㄅㄟˋ]好[ㄏㄠˇ]去[ㄑㄩˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]實[ㄕˊ]踐[ㄐㄧㄢˋ]了[˙ㄌㄜ]！"></span>
+            </button>
+          </div>
+          <div class="feedback-panel hidden" id="mission-fb" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Certificate Area -->
+        <div class="quiz-box">
+          <h3 class="quiz-heading"><i data-lucide="award" aria-hidden="true"></i><span data-zy="三[ㄙㄢ]、輸[ㄕㄨ]入[ㄖㄨˋ]姓[ㄒㄧㄥˋ]名[ㄇㄧㄥˊ]領[ㄌㄧㄥˇ]取[ㄑㄩˇ]通[ㄊㄨㄥ]關[ㄍㄨㄢ]證[ㄓㄥˋ]書[ㄕㄨ]"></span></h3>
+          <div id="cert-gate-msg" class="feedback-panel is-hint" role="status" aria-live="polite"></div>
+
+          <form class="cert-form" onsubmit="return handleCertSubmit(event)">
+            <div class="field-group">
+              <label class="field-label" for="student-name-input" data-zy="請[ㄑㄧㄥˇ]輸[ㄕㄨ]入[ㄖㄨˋ]你[ㄋㄧˇ]的[˙ㄉㄜ]姓[ㄒㄧㄥˋ]名[ㄇㄧㄥˊ]（例[ㄌㄧˋ]如[ㄖㄨˊ]：王[ㄨㄤˊ]小[ㄒㄧㄠˇ]明[ㄇㄧㄥˊ]）"></label>
+              <input type="text" id="student-name-input" class="pill-input" maxlength="20" autocomplete="name">
+            </div>
+            <button type="submit" id="btn-claim-cert" class="btn btn-primary">
+              <i data-lucide="award" aria-hidden="true"></i>
+              <span data-zy="領[ㄌㄧㄥˇ]取[ㄑㄩˇ]通[ㄊㄨㄥ]關[ㄍㄨㄢ]證[ㄓㄥˋ]書[ㄕㄨ]"></span>
+            </button>
+          </form>
+
+          <div id="cert-error-msg" class="feedback-panel is-error hidden" role="status" aria-live="polite"></div>
+
+          <div id="certificate-output" class="certificate-frame hidden">
+            <div>
+              <span class="pill-badge" data-zy="圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]利[ㄌㄧˋ]用[ㄩㄥˋ]小[ㄒㄧㄠˇ]達[ㄉㄚˊ]人[ㄖㄣˊ]"></span>
+            </div>
+            <h4 class="cert-title" data-zy="通[ㄊㄨㄥ]關[ㄍㄨㄢ]榮[ㄖㄨㄥˊ]譽[ㄩˋ]證[ㄓㄥˋ]書[ㄕㄨ]"></h4>
+            <p class="cert-name" id="cert-display-name"></p>
+            <p class="zy-text" data-zy="恭[ㄍㄨㄥ]喜[ㄒㄧˇ]完[ㄨㄢˊ]成[ㄔㄥˊ]《圖[ㄊㄨˊ]1-1-2 認[ㄖㄣˋ]識[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]的[˙ㄉㄜ]位[ㄨㄟˋ]置[ㄓˋ]和[ㄏㄢˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]》全[ㄑㄩㄢˊ]部[ㄅㄨˋ]六[ㄌㄧㄡˋ]關[ㄍㄨㄢ]挑[ㄊㄧㄠ]戰[ㄓㄢˋ]！能[ㄋㄥˊ]認[ㄖㄣˋ]識[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]、感[ㄍㄢˇ]謝[ㄒㄧㄝˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]與[ㄩˇ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]，並[ㄅㄧㄥˋ]珍[ㄓㄣ]惜[ㄒㄧˊ]圖[ㄊㄨˊ]書[ㄕㄨ]、有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]地[˙ㄉㄜ]借[ㄐㄧㄝˋ]閱[ㄩㄝˋ]圖[ㄊㄨˊ]書[ㄕㄨ]。"></p>
+            <div class="cert-badges">
+              <span class="pill-badge" data-zy="認[ㄖㄣˋ]識[ㄕˋ]環[ㄏㄨㄢˊ]境[ㄐㄧㄥˋ]"></span>
+              <span class="pill-badge" data-zy="找[ㄓㄠˇ]出[ㄔㄨ]位[ㄨㄟˋ]置[ㄓˋ]"></span>
+              <span class="pill-badge" data-zy="認[ㄖㄣˋ]識[ㄕˋ]志[ㄓˋ]工[ㄍㄨㄥ]"></span>
+              <span class="pill-badge" data-zy="知[ㄓ]道[ㄉㄠˋ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]"></span>
+              <span class="pill-badge" data-zy="問[ㄨㄣˋ]好[ㄏㄠˇ]謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]"></span>
+              <span class="pill-badge" data-zy="實[ㄕˊ]踐[ㄐㄧㄢˋ]借[ㄐㄧㄝˋ]書[ㄕㄨ]"></span>
+            </div>
+            <p id="cert-date-line" style="color: var(--on-surface-variant); font-size: var(--label-size); margin: 0;"></p>
+            <div class="cert-actions">
+              <button type="button" class="btn btn-secondary" onclick="downloadCertificatePng()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span data-zy="下[ㄒㄧㄚˋ]載[ㄗㄞˋ]證[ㄓㄥˋ]書[ㄕㄨ]圖[ㄊㄨˊ]片[ㄆㄧㄢˋ]"></span>
+              </button>
+              <button type="button" class="btn btn-tts" onclick="speakCertificate(this)">
+                <i data-lucide="volume-2" aria-hidden="true"></i>
+                <span data-zy="唸[ㄋㄧㄢˋ]出[ㄔㄨ]證[ㄓㄥˋ]書[ㄕㄨ]內[ㄋㄟˋ]容[ㄖㄨㄥˊ]"></span>
+              </button>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: var(--space-sm);">
+            <button type="button" id="btn-reset-all" class="btn btn-outline btn-sm" onclick="handleResetClick(this)">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+              <span data-zy="重[ㄔㄨㄥˊ]新[ㄒㄧㄣ]開[ㄎㄞ]始[ㄕˇ]練[ㄌㄧㄢˋ]習[ㄒㄧˊ]"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>教學內容依據：教育部增置國小圖書教師輔導與教育訓練計畫《圖1-1-2 認識圖書館的位置和服務人員》教案與簡報（設計者：圖書館利用小組－廖英秀老師，主持人：國立臺灣師範大學圖資所陳昭珍教授，參考資料：臺中市烏日區九德國小圖書館）。</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       Application State (persisted via window.notebookAppApi)
+       ===================================================================== */
+    var appState = {
+      zhuyinOn: true,
+      completed: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false },
+      s1Spots: [],
+      s2Found: false,
+      s2Floor: '',
+      s3Roles: [],
+      s4Jobs: [],
+      s5Scenes: { 1: false, 2: false },
+      s6Step: 0,
+      selfChecks: [false, false, false],
+      missionAccepted: false,
+      studentName: '',
+      certIssued: false,
+      certDate: ''
+    };
+
+    var activeUtterance = null;
+    var activeTtsBtn = null;
+
+    /* =====================================================================
+       Vertical Right-Side Zhuyin Renderer
+       Parses annotated strings like `圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]`
+       ===================================================================== */
+    function stripAnnotations(raw) {
+      if (!raw) return '';
+      return raw.replace(/\[[^\]]+\]/g, '');
+    }
+
+    function parseZhuyinHtml(raw) {
+      if (!raw) return '';
+      var out = '<span class="zy-text">';
+      var i = 0;
+      while (i < raw.length) {
+        var ch = raw.charAt(i);
+        if (i + 1 < raw.length && raw.charAt(i + 1) === '[') {
+          var closeIdx = raw.indexOf(']', i + 2);
+          if (closeIdx !== -1) {
+            var bpmf = raw.slice(i + 2, closeIdx);
+            out += buildZyUnit(ch, bpmf);
+            i = closeIdx + 1;
+            continue;
+          }
+        }
+        if (ch === ' ') {
+          out += '<span class="zy-space"></span>';
+        } else {
+          out += '<span class="zy-punct">' + escapeHtml(ch) + '</span>';
+        }
+        i++;
+      }
+      out += '</span>';
+      return out;
+    }
+
+    function buildZyUnit(han, bpmf) {
+      var escapedHan = escapeHtml(han);
+      if (!bpmf) {
+        return '<span class="zy-unit"><span class="zy-han">' + escapedHan + '</span></span>';
+      }
+      var isNeutral = bpmf.indexOf('˙') === 0;
+      if (isNeutral) {
+        var cleanNeutral = bpmf.slice(1);
+        return (
+          '<span class="zy-unit">' +
+          '<span class="zy-han">' + escapedHan + '</span>' +
+          '<span class="zy-bpmf zy-neutral" aria-hidden="true">' +
+          '<span class="zy-dot">˙</span>' +
+          '<span class="zy-col">' + escapeHtml(cleanNeutral) + '</span>' +
+          '</span>' +
+          '</span>'
+        );
+      }
+      var tone = '';
+      var lastChar = bpmf.charAt(bpmf.length - 1);
+      var symbols = bpmf;
+      if (lastChar === 'ˊ' || lastChar === 'ˇ' || lastChar === 'ˋ') {
+        tone = lastChar;
+        symbols = bpmf.slice(0, -1);
+      }
+      var toneClass = symbols.length <= 1 ? 'zy-tone zy-tone-single' : 'zy-tone';
+      var toneHtml = tone ? '<span class="' + toneClass + '">' + escapeHtml(tone) + '</span>' : '';
+      return (
+        '<span class="zy-unit">' +
+        '<span class="zy-han">' + escapedHan + '</span>' +
+        '<span class="zy-bpmf" aria-hidden="true">' +
+        '<span class="zy-col">' + escapeHtml(symbols) + '</span>' +
+        toneHtml +
+        '</span>' +
+        '</span>'
+      );
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAllStaticZhuyin() {
+      var nodes = document.querySelectorAll('[data-zy]');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var raw = el.getAttribute('data-zy') || '';
+        el.innerHTML = parseZhuyinHtml(raw);
+      }
+    }
+
+    function setZyText(el, rawAnnotated) {
+      if (!el) return;
+      el.setAttribute('data-zy', rawAnnotated);
+      el.innerHTML = parseZhuyinHtml(rawAnnotated);
+    }
+
+    /* =====================================================================
+       Speech Synthesis (zh-TW Audio Helper)
+       ===================================================================== */
+    var SECTION_SCRIPTS = {
+      'hero': `認識圖書館的位置和服務人員。小朋友，歡迎來到圖書館冒險！完成六個小關卡，就能領取通關證書喔！我們的學習目標是：認識學校圖書館的位置及服務的人員；培養閱讀習慣，學會珍惜圖書、喜愛閱讀；能到圖書館借閱圖書，並對服務人員有禮貌。`,
+      'stage-1': `第一關：認識圖書館外觀與環境。說一說，你知道這裡是哪裡嗎？這裡是學校的圖書館！低、中年級以紙本閱讀為主，館內有書架、紙本圖書、閱讀座位和借還書櫃檯。`,
+      'stage-2': `第二關：找出圖書館位置。說一說，圖書館在學校的哪一個位置呢？每間學校的教室和各處室位置不太一樣。只要看懂學校各處室的方向，並尋找圖書館的標示，就能找到它喔！`,
+      'stage-3': `第三關：認識圖書館志工與稱呼。小朋友，除了圖書館老師之外，學校還有一群協助圖書館工作的人員喔！我們可以親切地叫她們圖書館阿姨、圖書阿姨、志工媽媽或圖書媽媽。`,
+      'stage-4': `第四關：瞭解志工幫忙的三項工作。圖書館阿姨和志工媽媽非常辛苦！她們在圖書館裡會幫大家做這三項工作：幫忙借還書、整理書，還有布置圖書館。我們要學會感謝她們的付出喔！`,
+      'stage-5': `第五關：對服務人員問好與借還書說謝謝。在圖書館遇到圖書館老師、圖書館阿姨或志工媽媽時，記得主動有禮貌地問好；借書和還書時，也要誠懇地說謝謝，感恩她們的協助。`,
+      'stage-6': `第六關：實踐到圖書館借書。現在我們要練習實際到圖書館借書囉！記得帶好借書證，或記住自己的班級座號，挑選喜歡的紙本圖書，到櫃檯向服務人員問好並說謝謝，開心把書借回家閱讀！`,
+      'stage-final': `最後總挑戰：自我檢核、生活總任務與證書。請完成小小自我檢核、記下真實生活總任務，並輸入你的姓名，領取專屬的通關榮譽證書吧！`
+    };
+
+    function speakText(plainText, btnEl) {
+      var noteEl = document.getElementById('tts-status-note');
+      if (!('speechSynthesis' in window)) {
+        if (noteEl) {
+          noteEl.classList.remove('hidden');
+          setZyText(noteEl, `目[ㄇㄨˋ]前[ㄑㄧㄢˊ]的[˙ㄉㄜ]瀏[ㄌㄧㄡˊ]覽[ㄌㄢˇ]器[ㄑㄧˋ]不[ㄅㄨˋ]支[ㄓ]援[ㄩㄢˊ]語[ㄩˇ]音[ㄧㄣ]朗[ㄌㄤˇ]讀[ㄉㄨˊ]，請[ㄑㄧㄥˇ]看[ㄎㄢˋ]國[ㄍㄨㄛˊ]字[ㄗˋ]右[ㄧㄡˋ]邊[ㄅㄧㄢ]的[˙ㄉㄜ]注[ㄓㄨˋ]音[ㄧㄣ]自[ㄗˋ]己[ㄐㄧˇ]唸[ㄋㄧㄢˋ]讀[ㄉㄨˊ]喔[ㄛ]！`);
+        }
+        return;
+      }
+
+      if (activeTtsBtn && activeTtsBtn === btnEl && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        resetTtsBtnState();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      resetTtsBtnState();
+
+      var utter = new SpeechSynthesisUtterance(plainText);
+      utter.lang = 'zh-TW';
+      utter.rate = 0.88;
+      utter.pitch = 1.05;
+
+      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && (voices[i].lang.indexOf('zh-TW') !== -1 || voices[i].lang.indexOf('zh_TW') !== -1)) {
+          utter.voice = voices[i];
+          break;
+        }
+      }
+
+      if (btnEl) {
+        activeTtsBtn = btnEl;
+        btnEl.classList.add('is-speaking');
+      }
+
+      utter.onend = function() {
+        resetTtsBtnState();
+      };
+      utter.onerror = function() {
+        resetTtsBtnState();
+      };
+
+      activeUtterance = utter;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function resetTtsBtnState() {
+      if (activeTtsBtn) {
+        activeTtsBtn.classList.remove('is-speaking');
+      }
+      activeTtsBtn = null;
+      activeUtterance = null;
+    }
+
+    function speakSection(sectionId, btnEl) {
+      var text = SECTION_SCRIPTS[sectionId] || '';
+      if (text) {
+        speakText(text, btnEl);
+      }
+    }
+
+    function speakCertificate(btnEl) {
+      var name = appState.studentName || '小朋友';
+      var text = `通關榮譽證書。恭喜 ${name} 完成圖一之一之二認識圖書館的位置和服務人員全部六關挑戰！`;
+      speakText(text, btnEl);
+    }
+
+    /* =====================================================================
+       Toggle Zhuyin & Smooth Navigation
+       ===================================================================== */
+    function toggleZhuyin() {
+      appState.zhuyinOn = !appState.zhuyinOn;
+      applyZhuyinToggleUi();
+      saveState();
+    }
+
+    function applyZhuyinToggleUi() {
+      var btn = document.getElementById('btn-toggle-zhuyin');
+      if (appState.zhuyinOn) {
+        document.body.classList.remove('hide-zhuyin');
+        if (btn) {
+          btn.classList.add('is-on');
+          btn.setAttribute('aria-pressed', 'true');
+          var span = btn.querySelector('span');
+          if (span) setZyText(span, `注[ㄓㄨˋ]音[ㄧㄣ]：開[ㄎㄞ]`);
+        }
+      } else {
+        document.body.classList.add('hide-zhuyin');
+        if (btn) {
+          btn.classList.remove('is-on');
+          btn.setAttribute('aria-pressed', 'false');
+          var spanOff = btn.querySelector('span');
+          if (spanOff) setZyText(spanOff, `注[ㄓㄨˋ]音[ㄧㄣ]：關[ㄍㄨㄢ]`);
+        }
+      }
+    }
+
+    function jumpToStage(targetId) {
+      var el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    /* =====================================================================
+       Stage 1 Interactive Exploration
+       ===================================================================== */
+    var S1_MESSAGES = {
+      sign: `「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」門[ㄇㄣˊ]牌[ㄆㄞˊ]：看[ㄎㄢˋ]見[ㄐㄧㄢˋ]這[ㄓㄜˋ]三[ㄙㄢ]個[ㄍㄜˋ]字[ㄗˋ]，就[ㄐㄧㄡˋ]知[ㄓ]道[ㄉㄠˋ]這[ㄓㄜˋ]裡[ㄌㄧˇ]是[ㄕˋ]充[ㄔㄨㄥ]滿[ㄇㄢˇ]書[ㄕㄨ]香[ㄒㄧㄤ]的[˙ㄉㄜ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]囉[˙ㄌㄛ]！`,
+      shelf: `書[ㄕㄨ]架[ㄐㄧㄚˋ]與[ㄩˇ]紙[ㄓˇ]本[ㄅㄣˇ]圖[ㄊㄨˊ]書[ㄕㄨ]：書[ㄕㄨ]架[ㄐㄧㄚˋ]上[ㄕㄤˋ]擺[ㄅㄞˇ]滿[ㄇㄢˇ]了[˙ㄌㄜ]故[ㄍㄨˋ]事[ㄕˋ]書[ㄕㄨ]，低[ㄉㄧ]、中[ㄓㄨㄥ]年[ㄋㄧㄢˊ]級[ㄐㄧˊ]以[ㄧˇ]紙[ㄓˇ]本[ㄅㄣˇ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]為[ㄨㄟˊ]主[ㄓㄨˇ]，我[ㄨㄛˇ]們[˙ㄇㄣ]要[ㄧㄠˋ]珍[ㄓㄣ]惜[ㄒㄧˊ]愛[ㄞˋ]護[ㄏㄨˋ]喔[ㄛ]！`,
+      seat: `閱[ㄩㄝˋ]讀[ㄉㄨˊ]座[ㄗㄨㄛˋ]位[ㄨㄟˋ]：可[ㄎㄜˇ]以[ㄧˇ]在[ㄗㄞˋ]安[ㄢ]靜[ㄐㄧㄥˋ]舒[ㄕㄨ]服[ㄈㄨˊ]的[˙ㄉㄜ]座[ㄗㄨㄛˋ]位[ㄨㄟˋ]上[ㄕㄤˋ]，專[ㄓㄨㄢ]心[ㄒㄧㄣ]看[ㄎㄢˋ]喜[ㄒㄧˇ]歡[ㄏㄨㄢ]的[˙ㄉㄜ]紙[ㄓˇ]本[ㄅㄣˇ]書[ㄕㄨ]。`,
+      counter: `借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]櫃[ㄍㄨㄟˋ]檯[ㄊㄞˊ]：借[ㄐㄧㄝˋ]書[ㄕㄨ]和[ㄏㄢˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]的[˙ㄉㄜ]地[ㄉㄧˋ]方[ㄈㄤ]，服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]會[ㄏㄨㄟˋ]在[ㄗㄞˋ]這[ㄓㄜˋ]裡[ㄌㄧˇ]幫[ㄅㄤ]忙[ㄇㄤˊ]大[ㄉㄚˋ]家[ㄐㄧㄚ]！`
+    };
+
+    function exploreStage1(spotKey) {
+      if (appState.s1Spots.indexOf(spotKey) === -1) {
+        appState.s1Spots.push(spotKey);
+      }
+      renderStage1Explore(spotKey);
+      saveState();
+    }
+
+    function renderStage1Explore(activeKey) {
+      var keys = ['sign', 'shelf', 'seat', 'counter'];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById('s1-spot-' + keys[i]);
+        if (!btn) continue;
+        btn.classList.toggle('is-visited', appState.s1Spots.indexOf(keys[i]) !== -1);
+        btn.classList.toggle('is-selected', keys[i] === activeKey);
+      }
+      var fb = document.getElementById('s1-explore-fb');
+      if (fb && activeKey && S1_MESSAGES[activeKey]) {
+        fb.classList.add('is-success');
+        setZyText(fb, S1_MESSAGES[activeKey]);
+        speakText(stripAnnotations(S1_MESSAGES[activeKey]), null);
+      }
+    }
+
+    /* =====================================================================
+       Stage 2 Interactive Map & My School Floor
+       ===================================================================== */
+    function exploreStage2(placeKey) {
+      var fb = document.getElementById('s2-explore-fb');
+      var cards = ['class', 'office', 'library', 'field'];
+      for (var i = 0; i < cards.length; i++) {
+        var card = document.getElementById('s2-place-' + cards[i]);
+        if (card) card.classList.toggle('is-selected', cards[i] === placeKey);
+      }
+      if (!fb) return;
+
+      if (placeKey === 'library') {
+        appState.s2Found = true;
+        var libCard = document.getElementById('s2-place-library');
+        if (libCard) libCard.classList.add('is-visited');
+        fb.classList.remove('is-hint');
+        fb.classList.add('is-success');
+        var msg = `找[ㄓㄠˇ]到[ㄉㄠˋ]了[˙ㄌㄜ]！這[ㄓㄜˋ]裡[ㄌㄧˇ]門[ㄇㄣˊ]口[ㄎㄡˇ]掛[ㄍㄨㄚˋ]著[˙ㄓㄜ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」的[˙ㄉㄜ]標[ㄅㄧㄠ]示[ㄕˋ]，就[ㄐㄧㄡˋ]是[ㄕˋ]我[ㄨㄛˇ]們[˙ㄇㄣ]看[ㄎㄢˋ]書[ㄕㄨ]和[ㄏㄢˋ]借[ㄐㄧㄝˋ]書[ㄕㄨ]的[˙ㄉㄜ]地[ㄉㄧˋ]方[ㄈㄤ]！`;
+        setZyText(fb, msg);
+        speakText(stripAnnotations(msg), null);
+      } else {
+        fb.classList.remove('is-success');
+        fb.classList.add('is-hint');
+        var hints = {
+          class: `這[ㄓㄜˋ]裡[ㄌㄧˇ]是[ㄕˋ]上[ㄕㄤˋ]課[ㄎㄜˋ]的[˙ㄉㄜ]「教[ㄐㄧㄠˋ]室[ㄕˋ]」，再[ㄗㄞˋ]看[ㄎㄢˋ]看[ㄎㄢˋ]哪[ㄋㄚˇ]裡[ㄌㄧˇ]有[ㄧㄡˇ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」的[˙ㄉㄜ]標[ㄅㄧㄠ]示[ㄕˋ]呢[˙ㄋㄜ]？`,
+          office: `這[ㄓㄜˋ]裡[ㄌㄧˇ]是[ㄕˋ]「各[ㄍㄜˋ]處[ㄔㄨˋ]室[ㄕˋ]」，認[ㄖㄣˋ]識[ㄕˋ]各[ㄍㄜˋ]處[ㄔㄨˋ]室[ㄕˋ]位[ㄨㄟˋ]置[ㄓˋ]後[ㄏㄡˋ]，繼[ㄐㄧˋ]續[ㄒㄩˋ]尋[ㄒㄩㄣˊ]找[ㄓㄠˇ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」吧[˙ㄅㄚ]！`,
+          field: `這[ㄓㄜˋ]裡[ㄌㄧˇ]是[ㄕˋ]跑[ㄆㄠˇ]步[ㄅㄨˋ]運[ㄩㄣˋ]動[ㄉㄨㄥˋ]的[˙ㄉㄜ]「操[ㄘㄠ]場[ㄔㄤˇ]」，圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]在[ㄗㄞˋ]旁[ㄆㄤˊ]邊[ㄅㄧㄢ]寫[ㄒㄧㄝˇ]著[˙ㄓㄜ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」的[˙ㄉㄜ]地[ㄉㄧˋ]方[ㄈㄤ]喔[ㄛ]！`
+        };
+        setZyText(fb, hints[placeKey]);
+        speakText(stripAnnotations(hints[placeKey]), null);
+      }
+      saveState();
+    }
+
+    function pickMySchoolFloor(floorKey) {
+      appState.s2Floor = floorKey;
+      renderStage2Floor();
+      var fb = document.getElementById('s2-my-fb');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.classList.add('is-success');
+        var msg = `太[ㄊㄞˋ]棒[ㄅㄤˋ]了[˙ㄌㄜ]！你[ㄋㄧˇ]記[ㄐㄧˋ]得[˙ㄉㄜ]自[ㄗˋ]己[ㄐㄧˇ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]的[˙ㄉㄜ]位[ㄨㄟˋ]置[ㄓˋ]了[˙ㄌㄜ]，下[ㄒㄧㄚˋ]次[ㄘˋ]就[ㄐㄧㄡˋ]能[ㄋㄥˊ]自[ㄗˋ]己[ㄐㄧˇ]走[ㄗㄡˇ]去[ㄑㄩˋ]看[ㄎㄢˋ]書[ㄕㄨ]喔[ㄛ]！`;
+        setZyText(fb, msg);
+        speakText(stripAnnotations(msg), null);
+      }
+      saveState();
+    }
+
+    function renderStage2Floor() {
+      var opts = ['1f', '2f', '3f', 'other'];
+      for (var i = 0; i < opts.length; i++) {
+        var btn = document.getElementById('s2-my-' + opts[i]);
+        if (btn) btn.classList.toggle('is-on', appState.s2Floor === opts[i]);
+      }
+      if (appState.s2Floor) {
+        var fb = document.getElementById('s2-my-fb');
+        if (fb) {
+          fb.classList.remove('hidden');
+          fb.classList.add('is-success');
+          setZyText(fb, `太[ㄊㄞˋ]棒[ㄅㄤˋ]了[˙ㄌㄜ]！你[ㄋㄧˇ]記[ㄐㄧˋ]得[˙ㄉㄜ]自[ㄗˋ]己[ㄐㄧˇ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]的[˙ㄉㄜ]位[ㄨㄟˋ]置[ㄓˋ]了[˙ㄌㄜ]，下[ㄒㄧㄚˋ]次[ㄘˋ]就[ㄐㄧㄡˋ]能[ㄋㄥˊ]自[ㄗˋ]己[ㄐㄧˇ]走[ㄗㄡˇ]去[ㄑㄩˋ]看[ㄎㄢˋ]書[ㄕㄨ]喔[ㄛ]！`);
+        }
+      }
+      if (appState.s2Found) {
+        var libCard = document.getElementById('s2-place-library');
+        if (libCard) libCard.classList.add('is-visited');
+      }
+    }
+
+    /* =====================================================================
+       Stage 3 Volunteers & Titles
+       ===================================================================== */
+    var S3_MESSAGES = {
+      teacher: `圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]老[ㄌㄠˇ]師[ㄕ]：教[ㄐㄧㄠ]導[ㄉㄠˇ]大[ㄉㄚˋ]家[ㄐㄧㄚ]認[ㄖㄣˋ]識[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]、帶[ㄉㄞˋ]領[ㄌㄧㄥˇ]小[ㄒㄧㄠˇ]朋[ㄆㄥˊ]友[ㄧㄡˇ]親[ㄑㄧㄣ]近[ㄐㄧㄣˋ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]的[˙ㄉㄜ]老[ㄌㄠˇ]師[ㄕ]！`,
+      aunt: `圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]／圖[ㄊㄨˊ]書[ㄕㄨ]阿[ㄚ]姨[ㄧˊ]：在[ㄗㄞˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]協[ㄒㄧㄝˊ]助[ㄓㄨˋ]各[ㄍㄜˋ]項[ㄒㄧㄤˋ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]，為[ㄨㄟˋ]大[ㄉㄚˋ]家[ㄐㄧㄚ]服[ㄈㄨˊ]務[ㄨˋ]的[˙ㄉㄜ]親[ㄑㄧㄣ]切[ㄑㄧㄝˋ]阿[ㄚ]姨[ㄧˊ]！`,
+      mom: `志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]／圖[ㄊㄨˊ]書[ㄕㄨ]媽[ㄇㄚ]媽[˙ㄇㄚ]：熱[ㄖㄜˋ]心[ㄒㄧㄣ]來[ㄌㄞˊ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]幫[ㄅㄤ]忙[ㄇㄤˊ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]的[˙ㄉㄜ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]，我[ㄨㄛˇ]們[˙ㄇㄣ]要[ㄧㄠˋ]學[ㄒㄩㄝˊ]會[ㄏㄨㄟˋ]感[ㄍㄢˇ]恩[ㄣ]她[ㄊㄚ]們[˙ㄇㄣ]！`
+    };
+
+    function exploreStage3(roleKey) {
+      if (appState.s3Roles.indexOf(roleKey) === -1) {
+        appState.s3Roles.push(roleKey);
+      }
+      renderStage3Roles(roleKey);
+      saveState();
+    }
+
+    function renderStage3Roles(activeKey) {
+      var keys = ['teacher', 'aunt', 'mom'];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById('s3-role-' + keys[i]);
+        if (!btn) continue;
+        btn.classList.toggle('is-visited', appState.s3Roles.indexOf(keys[i]) !== -1);
+        btn.classList.toggle('is-selected', keys[i] === activeKey);
+      }
+      var fb = document.getElementById('s3-explore-fb');
+      if (fb && activeKey && S3_MESSAGES[activeKey]) {
+        fb.classList.add('is-success');
+        setZyText(fb, S3_MESSAGES[activeKey]);
+        speakText(stripAnnotations(S3_MESSAGES[activeKey]), null);
+      }
+    }
+
+    /* =====================================================================
+       Stage 4 Volunteer 3 Jobs
+       ===================================================================== */
+    var S4_MESSAGES = {
+      borrow: `1. 幫[ㄅㄤ]忙[ㄇㄤˊ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]：在[ㄗㄞˋ]櫃[ㄍㄨㄟˋ]檯[ㄊㄞˊ]細[ㄒㄧˋ]心[ㄒㄧㄣ]幫[ㄅㄤ]全[ㄑㄩㄢˊ]校[ㄒㄧㄠˋ]小[ㄒㄧㄠˇ]朋[ㄆㄥˊ]友[ㄧㄡˇ]刷[ㄕㄨㄚ]條[ㄊㄧㄠˊ]碼[ㄇㄚˇ]，完[ㄨㄢˊ]成[ㄔㄥˊ]借[ㄐㄧㄝˋ]書[ㄕㄨ]和[ㄏㄢˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]手[ㄕㄡˇ]續[ㄒㄩˋ]！`,
+      sort: `2. 整[ㄓㄥˇ]理[ㄌㄧˇ]書[ㄕㄨ]本[ㄅㄣˇ]：把[ㄅㄚˇ]大[ㄉㄚˋ]家[ㄐㄧㄚ]還[ㄏㄨㄢˊ]回[ㄏㄨㄟˊ]來[ㄌㄞˊ]的[˙ㄉㄜ]書[ㄕㄨ]一[ㄧ]本[ㄅㄣˇ]一[ㄧ]本[ㄅㄣˇ]排[ㄆㄞˊ]好[ㄏㄠˇ]，放[ㄈㄤˋ]回[ㄏㄨㄟˊ]正[ㄓㄥˋ]確[ㄑㄩㄝˋ]的[˙ㄉㄜ]書[ㄕㄨ]架[ㄐㄧㄚˋ]上[ㄕㄤˋ]，真[ㄓㄣ]的[˙ㄉㄜ]很[ㄏㄣˇ]辛[ㄒㄧㄣ]苦[ㄎㄨˇ]！`,
+      decor: `3. 布[ㄅㄨˋ]置[ㄓˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]：用[ㄩㄥˋ]心[ㄒㄧㄣ]布[ㄅㄨˋ]置[ㄓˋ]溫[ㄨㄣ]馨[ㄒㄧㄣ]舒[ㄕㄨ]適[ㄕˋ]的[˙ㄉㄜ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]空[ㄎㄨㄥ]間[ㄐㄧㄢ]，讓[ㄖㄤˋ]大[ㄉㄚˋ]家[ㄐㄧㄚ]更[ㄍㄥˋ]喜[ㄒㄧˇ]愛[ㄞˋ]來[ㄌㄞˊ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]！`
+    };
+
+    function exploreStage4(jobKey) {
+      if (appState.s4Jobs.indexOf(jobKey) === -1) {
+        appState.s4Jobs.push(jobKey);
+      }
+      renderStage4Jobs(jobKey);
+      saveState();
+    }
+
+    function renderStage4Jobs(activeKey) {
+      var keys = ['borrow', 'sort', 'decor'];
+      for (var i = 0; i < keys.length; i++) {
+        var btn = document.getElementById('s4-job-' + keys[i]);
+        if (!btn) continue;
+        btn.classList.toggle('is-visited', appState.s4Jobs.indexOf(keys[i]) !== -1);
+        btn.classList.toggle('is-selected', keys[i] === activeKey);
+      }
+      var fb = document.getElementById('s4-explore-fb');
+      if (fb && activeKey && S4_MESSAGES[activeKey]) {
+        fb.classList.add('is-success');
+        var msg = S4_MESSAGES[activeKey];
+        if (appState.s4Jobs.length === 3) {
+          msg += `（三[ㄙㄢ]項[ㄒㄧㄤˋ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]都[ㄉㄡ]認[ㄖㄣˋ]識[ㄕˋ]完[ㄨㄢˊ]成[ㄔㄥˊ]了[˙ㄌㄜ]，她[ㄊㄚ]們[˙ㄇㄣ]真[ㄓㄣ]辛[ㄒㄧㄣ]苦[ㄎㄨˇ]！）`;
+        }
+        setZyText(fb, msg);
+        speakText(stripAnnotations(msg), null);
+      }
+    }
+
+    /* =====================================================================
+       Stage 5 Etiquette Practice
+       ===================================================================== */
+    function practiceEtiquette(sceneNum, isGood) {
+      var fb = document.getElementById('s5-c' + sceneNum + '-fb');
+      var goodBtn = document.getElementById('s5-c' + sceneNum + '-good');
+      var badBtn = document.getElementById('s5-c' + sceneNum + '-bad');
+      if (!fb) return;
+      fb.classList.remove('hidden');
+
+      if (isGood) {
+        appState.s5Scenes[sceneNum] = true;
+        if (goodBtn) goodBtn.classList.add('is-on');
+        if (badBtn) badBtn.classList.remove('is-on');
+        fb.classList.remove('is-hint');
+        fb.classList.add('is-success');
+        var okMsg = sceneNum === 1
+          ? `太[ㄊㄞˋ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]了[˙ㄌㄜ]！主[ㄓㄨˇ]動[ㄉㄨㄥˋ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」，圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]和[ㄏㄢˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]聽[ㄊㄧㄥ]了[˙ㄌㄜ]一[ㄧ]定[ㄉㄧㄥˋ]很[ㄏㄣˇ]開[ㄎㄞ]心[ㄒㄧㄣ]！`
+          : `懂[ㄉㄨㄥˇ]得[˙ㄉㄜ]感[ㄍㄢˇ]恩[ㄣ]的[˙ㄉㄜ]好[ㄏㄠˇ]孩[ㄏㄞˊ]子[˙ㄗ]！借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]時[ㄕˊ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」，能[ㄋㄥˊ]表[ㄅㄧㄠˇ]達[ㄉㄚˊ]對[ㄉㄨㄟˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]的[˙ㄉㄜ]感[ㄍㄢˇ]謝[ㄒㄧㄝˋ]！`;
+        setZyText(fb, okMsg);
+        speakText(stripAnnotations(okMsg), null);
+      } else {
+        if (badBtn) badBtn.classList.add('is-on');
+        fb.classList.remove('is-success');
+        fb.classList.add('is-hint');
+        var hintMsg = sceneNum === 1
+          ? `哎[ㄞ]呀[ㄧㄚ]！遇[ㄩˋ]到[ㄉㄠˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]時[ㄕˊ]要[ㄧㄠˋ]主[ㄓㄨˇ]動[ㄉㄨㄥˋ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」，才[ㄘㄞˊ]是[ㄕˋ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]的[˙ㄉㄜ]小[ㄒㄧㄠˇ]朋[ㄆㄥˊ]友[ㄧㄡˇ]喔[ㄛ]！`
+          : `這[ㄓㄜˋ]樣[ㄧㄤˋ]太[ㄊㄞˋ]急[ㄐㄧˊ]又[ㄧㄡˋ]沒[ㄇㄟˊ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]喔[ㄛ]！人[ㄖㄣˊ]家[ㄐㄧㄚ]辛[ㄒㄧㄣ]苦[ㄎㄨˇ]幫[ㄅㄤ]我[ㄨㄛˇ]們[˙ㄇㄣ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]，記[ㄐㄧˋ]得[˙ㄉㄜ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」！`;
+        setZyText(fb, hintMsg);
+        speakText(stripAnnotations(hintMsg), null);
+      }
+      saveState();
+    }
+
+    /* =====================================================================
+       Stage 6 Borrowing Sequence Simulation
+       ===================================================================== */
+    var S6_STEP_MSG = {
+      1: `第[ㄉㄧˋ]1步[ㄅㄨˋ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！先[ㄒㄧㄢ]帶[ㄉㄞˋ]好[ㄏㄠˇ]借[ㄐㄧㄝˋ]書[ㄕㄨ]證[ㄓㄥˋ]（或[ㄏㄨㄛˋ]記[ㄐㄧˋ]好[ㄏㄠˇ]班[ㄅㄢ]級[ㄐㄧˊ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]）。接[ㄐㄧㄝ]下[ㄒㄧㄚˋ]來[ㄌㄞˊ]「第[ㄉㄧˋ]2步[ㄅㄨˋ]」要[ㄧㄠˋ]做[ㄗㄨㄛˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]呢[˙ㄋㄜ]？`,
+      2: `第[ㄉㄧˋ]2步[ㄅㄨˋ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！挑[ㄊㄧㄠ]選[ㄒㄩㄢˇ]喜[ㄒㄧˇ]歡[ㄏㄨㄢ]的[˙ㄉㄜ]紙[ㄓˇ]本[ㄅㄣˇ]圖[ㄊㄨˊ]書[ㄕㄨ]。接[ㄐㄧㄝ]下[ㄒㄧㄚˋ]來[ㄌㄞˊ]「第[ㄉㄧˋ]3步[ㄅㄨˋ]」呢[˙ㄋㄜ]？`,
+      3: `第[ㄉㄧˋ]3步[ㄅㄨˋ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！到[ㄉㄠˋ]櫃[ㄍㄨㄟˋ]檯[ㄊㄞˊ]向[ㄒㄧㄤˋ]阿[ㄚ]姨[ㄧˊ]或[ㄏㄨㄛˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」，請[ㄑㄧㄥˇ]她[ㄊㄚ]們[˙ㄇㄣ]幫[ㄅㄤ]忙[ㄇㄤˊ]借[ㄐㄧㄝˋ]書[ㄕㄨ]。最[ㄗㄨㄟˋ]後[ㄏㄡˋ]「第[ㄉㄧˋ]4步[ㄅㄨˋ]」是[ㄕˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]？`,
+      4: `全[ㄑㄩㄢˊ]部[ㄅㄨˋ]完[ㄨㄢˊ]成[ㄔㄥˊ]！拿[ㄋㄚˊ]到[ㄉㄠˋ]書[ㄕㄨ]後[ㄏㄡˋ]記[ㄐㄧˋ]得[˙ㄉㄜ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」，珍[ㄓㄣ]惜[ㄒㄧˊ]圖[ㄊㄨˊ]書[ㄕㄨ]，開[ㄎㄞ]心[ㄒㄧㄣ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]吧[˙ㄅㄚ]！`
+    };
+
+    function clickBorrowStep(stepNum) {
+      var fb = document.getElementById('s6-explore-fb');
+      if (!fb) return;
+
+      if (stepNum <= appState.s6Step) {
+        return;
+      }
+      if (stepNum === appState.s6Step + 1) {
+        appState.s6Step = stepNum;
+        renderStage6Steps();
+        fb.classList.remove('is-hint');
+        fb.classList.add('is-success');
+        setZyText(fb, S6_STEP_MSG[stepNum]);
+        speakText(stripAnnotations(S6_STEP_MSG[stepNum]), null);
+        saveState();
+      } else {
+        fb.classList.remove('is-success');
+        fb.classList.add('is-hint');
+        var nextNeeded = appState.s6Step + 1;
+        var hintMsg = `順[ㄕㄨㄣˋ]序[ㄒㄩˋ]還[ㄏㄞˊ]沒[ㄇㄟˊ]到[ㄉㄠˋ]這[ㄓㄜˋ]裡[ㄌㄧˇ]喔[ㄛ]！請[ㄑㄧㄥˇ]先[ㄒㄧㄢ]找[ㄓㄠˇ]出[ㄔㄨ]「第[ㄉㄧˋ]${nextNeeded}步[ㄅㄨˋ]」應[ㄧㄥ]該[ㄍㄞ]做[ㄗㄨㄛˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]！`;
+        setZyText(fb, hintMsg);
+        speakText(stripAnnotations(hintMsg), null);
+      }
+    }
+
+    function renderStage6Steps() {
+      for (var n = 1; n <= 4; n++) {
+        var card = document.getElementById('s6-step-' + n);
+        if (!card) continue;
+        var badge = card.querySelector('.step-badge');
+        if (n <= appState.s6Step) {
+          card.classList.add('is-visited');
+          if (badge) badge.textContent = String(n);
+        } else {
+          card.classList.remove('is-visited');
+          if (badge) badge.textContent = '?';
+        }
+      }
+      if (appState.s6Step === 4) {
+        var fb = document.getElementById('s6-explore-fb');
+        if (fb) {
+          fb.classList.remove('is-hint');
+          fb.classList.add('is-success');
+          setZyText(fb, S6_STEP_MSG[4]);
+        }
+      }
+    }
+
+    /* =====================================================================
+       Instant Quiz Checks (Stages 1 to 6)
+       ===================================================================== */
+    var QUIZ_FEEDBACK = {
+      1: {
+        a: { ok: true, msg: `答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！低[ㄉㄧ]、中[ㄓㄨㄥ]年[ㄋㄧㄢˊ]級[ㄐㄧˊ]以[ㄧˇ]紙[ㄓˇ]本[ㄅㄣˇ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]為[ㄨㄟˊ]主[ㄓㄨˇ]，我[ㄨㄛˇ]們[˙ㄇㄣ]要[ㄧㄠˋ]珍[ㄓㄣ]惜[ㄒㄧˊ]圖[ㄊㄨˊ]書[ㄕㄨ]、喜[ㄒㄧˇ]愛[ㄞˋ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]！` },
+        b: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：在[ㄗㄞˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]裡[ㄌㄧˇ]要[ㄧㄠˋ]遵[ㄗㄨㄣ]守[ㄕㄡˇ]禮[ㄌㄧˇ]儀[ㄧˊ]，不[ㄅㄨˋ]可[ㄎㄜˇ]以[ㄧˇ]大[ㄉㄚˋ]聲[ㄕㄥ]奔[ㄅㄣ]跑[ㄆㄠˇ]，更[ㄍㄥˋ]要[ㄧㄠˋ]愛[ㄞˋ]惜[ㄒㄧˊ]紙[ㄓˇ]本[ㄅㄣˇ]書[ㄕㄨ]喔[ㄛ]！` },
+        c: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]是[ㄕˋ]大[ㄉㄚˋ]家[ㄐㄧㄚ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]和[ㄏㄢˋ]借[ㄐㄧㄝˋ]書[ㄕㄨ]的[˙ㄉㄜ]好[ㄏㄠˇ]地[ㄉㄧˋ]方[ㄈㄤ]，不[ㄅㄨˋ]能[ㄋㄥˊ]玩[ㄨㄢˊ]追[ㄓㄨㄟ]逐[ㄓㄨˊ]遊[ㄧㄡˊ]戲[ㄒㄧˋ]喔[ㄛ]！` }
+      },
+      2: {
+        a: { ok: true, msg: `答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！先[ㄒㄧㄢ]認[ㄖㄣˋ]識[ㄕˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]各[ㄍㄜˋ]處[ㄔㄨˋ]室[ㄕˋ]位[ㄨㄟˋ]置[ㄓˋ]，再[ㄗㄞˋ]找[ㄓㄠˇ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」標[ㄅㄧㄠ]示[ㄕˋ]就[ㄐㄧㄡˋ]能[ㄋㄥˊ]找[ㄓㄠˇ]到[ㄉㄠˋ]囉[˙ㄌㄛ]！` },
+        b: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：不[ㄅㄨˋ]看[ㄎㄢˋ]標[ㄅㄧㄠ]示[ㄕˋ]牌[ㄆㄞˊ]會[ㄏㄨㄟˋ]走[ㄗㄡˇ]錯[ㄘㄨㄛˋ]教[ㄐㄧㄠˋ]室[ㄕˋ]喔[ㄛ]！先[ㄒㄧㄢ]看[ㄎㄢˋ]各[ㄍㄜˋ]處[ㄔㄨˋ]室[ㄕˋ]方[ㄈㄤ]向[ㄒㄧㄤˋ]和[ㄏㄢˋ]門[ㄇㄣˊ]牌[ㄆㄞˊ]吧[˙ㄅㄚ]！` },
+        c: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：學[ㄒㄧㄠˋ]校[ㄒㄧㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]就[ㄐㄧㄡˋ]在[ㄗㄞˋ]校[ㄒㄧㄠˋ]園[ㄩㄢˊ]裡[ㄌㄧˇ]面[ㄇㄧㄢˋ]，往[ㄨㄤˇ]校[ㄒㄧㄠˋ]舍[ㄕㄜˋ]裡[ㄌㄧˇ]面[ㄇㄧㄢˋ]找[ㄓㄠˇ]找[ㄓㄠˇ]看[ㄎㄢˋ]！` }
+      },
+      3: {
+        a: { ok: true, msg: `答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！我[ㄨㄛˇ]們[˙ㄇㄣ]可[ㄎㄜˇ]以[ㄧˇ]親[ㄑㄧㄣ]切[ㄑㄧㄝˋ]地[˙ㄉㄜ]稱[ㄔㄥ]呼[ㄏㄨ]她[ㄊㄚ]們[˙ㄇㄣ]為[ㄨㄟˊ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]」或[ㄏㄨㄛˋ]「志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]」！` },
+        b: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：公[ㄍㄨㄥ]車[ㄔㄜ]司[ㄙ]機[ㄐㄧ]叔[ㄕㄨˊ]叔[˙ㄕㄨ]是[ㄕˋ]開[ㄎㄞ]公[ㄍㄨㄥ]車[ㄔㄜ]的[˙ㄉㄜ]，不[ㄅㄨˋ]是[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]的[˙ㄉㄜ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]喔[ㄛ]！` },
+        c: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：大[ㄉㄚˋ]喊[ㄏㄢˇ]「喂[ㄨㄟˋ]」很[ㄏㄣˇ]沒[ㄇㄟˊ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]喔[ㄛ]！記[ㄐㄧˋ]得[˙ㄉㄜ]叫[ㄐㄧㄠˋ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]」或[ㄏㄨㄛˋ]「志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]」。` }
+      },
+      4: {
+        a: { ok: true, msg: `答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！志[ㄓˋ]工[ㄍㄨㄥ]阿[ㄚ]姨[ㄧˊ]幫[ㄅㄤ]忙[ㄇㄤˊ]借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]、整[ㄓㄥˇ]理[ㄌㄧˇ]書[ㄕㄨ]和[ㄏㄢˋ]布[ㄅㄨˋ]置[ㄓˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]，真[ㄓㄣ]的[˙ㄉㄜ]很[ㄏㄣˇ]辛[ㄒㄧㄣ]苦[ㄎㄨˇ]！` },
+        b: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：寫[ㄒㄧㄝˇ]作[ㄗㄨㄛˋ]業[ㄧㄝˋ]和[ㄏㄢˋ]考[ㄎㄠˇ]試[ㄕˋ]要[ㄧㄠˋ]自[ㄗˋ]己[ㄐㄧˇ]完[ㄨㄢˊ]成[ㄔㄥˊ]喔[ㄛ]！志[ㄓˋ]工[ㄍㄨㄥ]阿[ㄚ]姨[ㄧˊ]是[ㄕˋ]協[ㄒㄧㄝˊ]助[ㄓㄨˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]的[˙ㄉㄜ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]。` },
+        c: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：操[ㄘㄠ]場[ㄔㄤˇ]跑[ㄆㄠˇ]步[ㄅㄨˋ]不[ㄅㄨˋ]是[ㄕˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]裡[ㄌㄧˇ]的[˙ㄉㄜ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]喔[ㄛ]，往[ㄨㄤˇ]上[ㄕㄤˋ]再[ㄗㄞˋ]看[ㄎㄢˋ]看[ㄎㄢˋ]那[ㄋㄚˋ]三[ㄙㄢ]項[ㄒㄧㄤˋ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]！` }
+      },
+      5: {
+        a: { ok: true, msg: `答[ㄉㄚˊ]對[ㄉㄨㄟˋ]了[˙ㄌㄜ]！遇[ㄩˋ]到[ㄉㄠˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」、借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」，就[ㄐㄧㄡˋ]是[ㄕˋ]最[ㄗㄨㄟˋ]棒[ㄅㄤˋ]的[˙ㄉㄜ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]禮[ㄌㄧˇ]儀[ㄧˊ]！` },
+        b: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：別[ㄅㄧㄝˊ]忘[ㄨㄤˋ]記[ㄐㄧˋ]對[ㄉㄨㄟˋ]辛[ㄒㄧㄣ]苦[ㄎㄨˇ]幫[ㄅㄤ]忙[ㄇㄤˊ]的[˙ㄉㄜ]阿[ㄚ]姨[ㄧˊ]和[ㄏㄢˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]問[ㄨㄣˋ]好[ㄏㄠˇ]和[ㄏㄢˋ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」喔[ㄛ]！` },
+        c: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：書[ㄕㄨ]本[ㄅㄣˇ]會[ㄏㄨㄟˋ]受[ㄕㄡˋ]傷[ㄕㄤ]的[˙ㄉㄜ]！要[ㄧㄠˋ]輕[ㄑㄧㄥ]輕[ㄑㄧㄥ]放[ㄈㄤˋ]好[ㄏㄠˇ]，珍[ㄓㄣ]惜[ㄒㄧˊ]圖[ㄊㄨˊ]書[ㄕㄨ]並[ㄅㄧㄥˋ]對[ㄉㄨㄟˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]。` }
+      },
+      6: {
+        a: { ok: true, msg: `太[ㄊㄞˋ]棒[ㄅㄤˋ]了[˙ㄌㄜ]！你[ㄋㄧˇ]完[ㄨㄢˊ]全[ㄑㄩㄢˊ]學[ㄒㄩㄝˊ]會[ㄏㄨㄟˋ]了[˙ㄌㄜ]！記[ㄐㄧˋ]得[˙ㄉㄜ]實[ㄕˊ]際[ㄐㄧˋ]到[ㄉㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]借[ㄐㄧㄝˋ]書[ㄕㄨ]時[ㄕˊ]也[ㄧㄝˇ]要[ㄧㄠˋ]這[ㄓㄜˋ]樣[ㄧㄤˋ]做[ㄗㄨㄛˋ]喔[ㄛ]！` },
+        b: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：一[ㄧ]定[ㄉㄧㄥˋ]要[ㄧㄠˋ]帶[ㄉㄞˋ]借[ㄐㄧㄝˋ]書[ㄕㄨ]證[ㄓㄥˋ]或[ㄏㄨㄛˋ]報[ㄅㄠˋ]班[ㄅㄢ]級[ㄐㄧˊ]座[ㄗㄨㄛˋ]號[ㄏㄠˋ]請[ㄑㄧㄥˇ]人[ㄖㄣˊ]員[ㄩㄢˊ]幫[ㄅㄤ]忙[ㄇㄤˊ]借[ㄐㄧㄝˋ]書[ㄕㄨ]，不[ㄅㄨˋ]能[ㄋㄥˊ]直[ㄓˊ]接[ㄐㄧㄝ]拿[ㄋㄚˊ]走[ㄗㄡˇ]喔[ㄛ]！` },
+        c: { ok: false, msg: `提[ㄊㄧˊ]示[ㄕˋ]：借[ㄐㄧㄝˋ]書[ㄕㄨ]回[ㄏㄨㄟˊ]家[ㄐㄧㄚ]要[ㄧㄠˋ]好[ㄏㄠˇ]好[ㄏㄠˇ]翻[ㄈㄢ]開[ㄎㄞ]看[ㄎㄢˋ]一[ㄧ]看[ㄎㄢˋ]，培[ㄆㄟˊ]養[ㄧㄤˇ]喜[ㄒㄧˇ]愛[ㄞˋ]閱[ㄩㄝˋ]讀[ㄉㄨˊ]的[˙ㄉㄜ]習[ㄒㄧˊ]慣[ㄍㄨㄢˋ]！` }
+      }
+    };
+
+    function answerQuiz(stageNum, choice) {
+      var opts = ['a', 'b', 'c'];
+      for (var i = 0; i < opts.length; i++) {
+        var b = document.getElementById('q' + stageNum + '-' + opts[i]);
+        if (b) {
+          b.classList.remove('is-correct', 'is-wrong');
+        }
+      }
+
+      var data = QUIZ_FEEDBACK[stageNum][choice];
+      var selectedBtn = document.getElementById('q' + stageNum + '-' + choice);
+      var fb = document.getElementById('q' + stageNum + '-fb');
+      if (!data || !fb) return;
+
+      fb.classList.remove('hidden');
+      if (data.ok) {
+        if (selectedBtn) selectedBtn.classList.add('is-correct');
+        fb.classList.remove('is-hint');
+        fb.classList.add('is-success');
+        appState.completed[stageNum] = true;
+      } else {
+        if (selectedBtn) selectedBtn.classList.add('is-wrong');
+        fb.classList.remove('is-success');
+        fb.classList.add('is-hint');
+      }
+      setZyText(fb, data.msg);
+      speakText(stripAnnotations(data.msg), null);
+      updateProgressUi();
+      saveState();
+    }
+
+    function updateProgressUi() {
+      var count = 0;
+      var missing = [];
+      for (var s = 1; s <= 6; s++) {
+        var done = Boolean(appState.completed[s]);
+        if (done) count++;
+        else missing.push(s);
+
+        var statusEl = document.getElementById('status-' + s);
+        var navEl = document.getElementById('nav-' + s);
+        var nextBtn = document.getElementById('next-' + s);
+        if (statusEl) {
+          statusEl.classList.toggle('is-done', done);
+          setZyText(statusEl, done ? `已[ㄧˇ]通[ㄊㄨㄥ]關[ㄍㄨㄢ]` : `準[ㄓㄨㄣˇ]備[ㄅㄟˋ]挑[ㄊㄧㄠ]戰[ㄓㄢˋ]`);
+        }
+        if (navEl) {
+          navEl.classList.toggle('is-done', done);
+        }
+        if (nextBtn) {
+          nextBtn.classList.toggle('hidden', !done);
+        }
+      }
+
+      var label = document.getElementById('progress-label');
+      var fill = document.getElementById('progress-fill');
+      var wrap = document.getElementById('progress-bar-wrap');
+      if (label) label.textContent = count + ' / 6';
+      if (fill) fill.style.width = Math.round((count / 6) * 100) + '%';
+      if (wrap) wrap.setAttribute('aria-valuenow', String(count));
+
+      var gateMsg = document.getElementById('cert-gate-msg');
+      var claimBtn = document.getElementById('btn-claim-cert');
+      var statusFinal = document.getElementById('status-final');
+      if (gateMsg) {
+        if (count === 6) {
+          gateMsg.classList.remove('is-hint');
+          gateMsg.classList.add('is-success');
+          setZyText(gateMsg, `太[ㄊㄞˋ]棒[ㄅㄤˋ]了[˙ㄌㄜ]！六[ㄌㄧㄡˋ]關[ㄍㄨㄢ]全[ㄑㄩㄢˊ]部[ㄅㄨˋ]通[ㄊㄨㄥ]關[ㄍㄨㄢ]，快[ㄎㄨㄞˋ]輸[ㄕㄨ]入[ㄖㄨˋ]名[ㄇㄧㄥˊ]字[ㄗˋ]領[ㄌㄧㄥˇ]取[ㄑㄩˇ]證[ㄓㄥˋ]書[ㄕㄨ]吧[˙ㄅㄚ]！`);
+        } else {
+          gateMsg.classList.remove('is-success');
+          gateMsg.classList.add('is-hint');
+          setZyText(gateMsg, `還[ㄏㄞˊ]差[ㄔㄚ]第[ㄉㄧˋ] ${missing.join('、')} 關[ㄍㄨㄢ]的[˙ㄉㄜ]即[ㄐㄧˊ]時[ㄕˊ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]喔[ㄛ]！完[ㄨㄢˊ]成[ㄔㄥˊ]全[ㄑㄩㄢˊ]部[ㄅㄨˋ]六[ㄌㄧㄡˋ]關[ㄍㄨㄢ]就[ㄐㄧㄡˋ]能[ㄋㄥˊ]領[ㄌㄧㄥˇ]證[ㄓㄥˋ]書[ㄕㄨ]！`);
+        }
+      }
+      if (claimBtn) {
+        claimBtn.disabled = count < 6;
+      }
+      if (statusFinal) {
+        statusFinal.classList.toggle('is-done', appState.certIssued);
+        setZyText(statusFinal, appState.certIssued ? `已[ㄧˇ]領[ㄌㄧㄥˇ]取[ㄑㄩˇ]證[ㄓㄥˋ]書[ㄕㄨ]` : `領[ㄌㄧㄥˇ]取[ㄑㄩˇ]證[ㄓㄥˋ]書[ㄕㄨ]`);
+      }
+    }
+
+    /* =====================================================================
+       Self Check, Mission & Certificate
+       ===================================================================== */
+    function toggleSelfCheck(idx) {
+      appState.selfChecks[idx] = !appState.selfChecks[idx];
+      renderSelfChecks();
+      saveState();
+    }
+
+    function renderSelfChecks() {
+      for (var i = 0; i < 3; i++) {
+        var btn = document.getElementById('self-' + i);
+        if (!btn) continue;
+        var checked = Boolean(appState.selfChecks[i]);
+        btn.classList.toggle('is-checked', checked);
+        var icon = btn.querySelector('i');
+        if (icon) {
+          icon.setAttribute('data-lucide', checked ? 'check-square' : 'square');
+        }
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function acceptMission() {
+      appState.missionAccepted = true;
+      renderMission();
+      var msg = `約[ㄩㄝ]定[ㄉㄧㄥˋ]好[ㄏㄠˇ]囉[˙ㄌㄛ]！下[ㄒㄧㄚˋ]次[ㄘˋ]到[ㄉㄠˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]借[ㄐㄧㄝˋ]書[ㄕㄨ]時[ㄕˊ]，記[ㄐㄧˋ]得[˙ㄉㄜ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]地[˙ㄉㄜ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」並[ㄅㄧㄥˋ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」喔[ㄛ]！`;
+      speakText(stripAnnotations(msg), null);
+      saveState();
+    }
+
+    function renderMission() {
+      var fb = document.getElementById('mission-fb');
+      var btn = document.getElementById('btn-mission');
+      if (appState.missionAccepted) {
+        if (btn) btn.classList.add('is-on');
+        if (fb) {
+          fb.classList.remove('hidden');
+          fb.classList.add('is-success');
+          setZyText(fb, `約[ㄩㄝ]定[ㄉㄧㄥˋ]好[ㄏㄠˇ]囉[˙ㄌㄛ]！下[ㄒㄧㄚˋ]次[ㄘˋ]到[ㄉㄠˋ]學[ㄒㄩㄝˊ]校[ㄒㄧㄠˋ]圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]借[ㄐㄧㄝˋ]書[ㄕㄨ]時[ㄕˊ]，記[ㄐㄧˋ]得[˙ㄉㄜ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]地[˙ㄉㄜ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」並[ㄅㄧㄥˋ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」喔[ㄛ]！`);
+        }
+      }
+    }
+
+    function handleCertSubmit(event) {
+      if (event) event.preventDefault();
+      var input = document.getElementById('student-name-input');
+      var errEl = document.getElementById('cert-error-msg');
+      if (!input || !errEl) return false;
+
+      var name = input.value.trim();
+      var doneCount = 0;
+      for (var s = 1; s <= 6; s++) {
+        if (appState.completed[s]) doneCount++;
+      }
+
+      if (doneCount < 6) {
+        errEl.classList.remove('hidden');
+        setZyText(errEl, `請[ㄑㄧㄥˇ]先[ㄒㄧㄢ]完[ㄨㄢˊ]成[ㄔㄥˊ]上[ㄕㄤˋ]面[ㄇㄧㄢˋ]全[ㄑㄩㄢˊ]部[ㄅㄨˋ]六[ㄌㄧㄡˋ]關[ㄍㄨㄢ]的[˙ㄉㄜ]即[ㄐㄧˊ]時[ㄕˊ]檢[ㄐㄧㄢˇ]核[ㄏㄜˊ]，再[ㄗㄞˋ]領[ㄌㄧㄥˇ]取[ㄑㄩˇ]證[ㄓㄥˋ]書[ㄕㄨ]喔[ㄛ]！`);
+        return false;
+      }
+
+      if (!name) {
+        errEl.classList.remove('hidden');
+        setZyText(errEl, `請[ㄑㄧㄥˇ]先[ㄒㄧㄢ]在[ㄗㄞˋ]輸[ㄕㄨ]入[ㄖㄨˋ]框[ㄎㄨㄤ]打[ㄉㄚˇ]上[ㄕㄤˋ]你[ㄋㄧˇ]的[˙ㄉㄜ]姓[ㄒㄧㄥˋ]名[ㄇㄧㄥˊ]喔[ㄛ]！`);
+        input.focus();
+        return false;
+      }
+
+      errEl.classList.add('hidden');
+      appState.studentName = name;
+      appState.certIssued = true;
+      var today = new Date();
+      appState.certDate = today.getFullYear() + ' 年 ' + (today.getMonth() + 1) + ' 月 ' + today.getDate() + ' 日';
+
+      renderCertificate();
+      updateProgressUi();
+      saveState();
+      speakText(`恭喜 ${name} 領取通關榮譽證書！你是最棒的圖書館小達人！`, null);
+      return false;
+    }
+
+    function renderCertificate() {
+      var box = document.getElementById('certificate-output');
+      var nameEl = document.getElementById('cert-display-name');
+      var dateEl = document.getElementById('cert-date-line');
+      var inputEl = document.getElementById('student-name-input');
+      if (inputEl && appState.studentName) inputEl.value = appState.studentName;
+      if (!box) return;
+
+      if (appState.certIssued && appState.studentName) {
+        box.classList.remove('hidden');
+        if (nameEl) nameEl.textContent = appState.studentName;
+        if (dateEl) dateEl.textContent = '頒發日期：' + (appState.certDate || '');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function downloadCertificatePng() {
+      var name = appState.studentName || '小達人';
+      var dateText = appState.certDate || '';
+      var canvas = document.createElement('canvas');
+      canvas.width = 1000;
+      canvas.height = 660;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      var cs = getComputedStyle(document.documentElement);
+      var cBg = cs.getPropertyValue('--background').trim();
+      var cCard = cs.getPropertyValue('--surface-container-low').trim();
+      var cPrimary = cs.getPropertyValue('--primary').trim();
+      var cPrimaryCont = cs.getPropertyValue('--primary-container').trim();
+      var cInk = cs.getPropertyValue('--on-surface').trim();
+      var cMuted = cs.getPropertyValue('--on-surface-variant').trim();
+      var cSecondary = cs.getPropertyValue('--secondary').trim();
+
+      ctx.fillStyle = cBg;
+      ctx.fillRect(0, 0, 1000, 660);
+
+      ctx.fillStyle = cCard;
+      ctx.strokeStyle = cPrimary;
+      ctx.lineWidth = 12;
+      ctx.fillRect(36, 36, 928, 588);
+      ctx.strokeRect(36, 36, 928, 588);
+
+      ctx.fillStyle = cPrimaryCont;
+      ctx.fillRect(340, 76, 320, 44);
+      ctx.fillStyle = cInk;
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('圖書館利用小達人', 500, 106);
+
+      ctx.fillStyle = cPrimary;
+      ctx.font = 'bold 46px sans-serif';
+      ctx.fillText('通關榮譽證書', 500, 185);
+
+      ctx.fillStyle = cInk;
+      ctx.font = 'bold 58px sans-serif';
+      ctx.fillText(name, 500, 275);
+
+      ctx.fillStyle = cMuted;
+      ctx.font = '24px sans-serif';
+      ctx.fillText('恭喜完成《圖1-1-2 認識圖書館的位置和服務人員》', 500, 350);
+      ctx.fillText('全部六關挑戰！學會認識圖書館、感謝圖書館阿姨與志工媽媽，', 500, 392);
+      ctx.fillText('並珍惜圖書、有禮貌地借閱圖書。', 500, 434);
+
+      ctx.fillStyle = cSecondary;
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('頒發日期：' + dateText, 500, 520);
+
+      var dataUrl = canvas.toDataURL('image/png');
+      if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.indexOf(',') === -1) {
+        return;
+      }
+      var base64Data = dataUrl.split(',')[1];
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64Data,
+          contentType: 'image/png',
+          encoding: 'base64',
+          filename: '圖書館通關證書.png'
+        });
+      } else {
+        var link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = '圖書館通關證書.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        var span = btn.querySelector('span');
+        if (span) setZyText(span, `再[ㄗㄞˋ]點[ㄉㄧㄢˇ]一[ㄧ]次[ㄘˋ]確[ㄑㄩㄝˋ]認[ㄖㄣˋ]重[ㄔㄨㄥˊ]設[ㄕㄜˋ]`);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      var spanReset = btn.querySelector('span');
+      if (spanReset) setZyText(spanReset, `重[ㄔㄨㄥˊ]新[ㄒㄧㄣ]開[ㄎㄞ]始[ㄕˇ]練[ㄌㄧㄢˋ]習[ㄒㄧˊ]`);
+
+      appState = {
+        zhuyinOn: appState.zhuyinOn,
+        completed: { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false },
+        s1Spots: [],
+        s2Found: false,
+        s2Floor: '',
+        s3Roles: [],
+        s4Jobs: [],
+        s5Scenes: { 1: false, 2: false },
+        s6Step: 0,
+        selfChecks: [false, false, false],
+        missionAccepted: false,
+        studentName: '',
+        certIssued: false,
+        certDate: ''
+      };
+      restoreAllViews();
+      saveState();
+      jumpToStage('stage-1');
+    }
+
+    /* =====================================================================
+       State Persistence with window.notebookAppApi
+       ===================================================================== */
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore storage errors gracefully */
+        }
+      }
+    }
+
+    function restoreAllViews() {
+      applyZhuyinToggleUi();
+      renderStage1Explore(appState.s1Spots.length ? appState.s1Spots[appState.s1Spots.length - 1] : null);
+      if (appState.s1Spots.length === 0) {
+        var s1Fb = document.getElementById('s1-explore-fb');
+        if (s1Fb) {
+          s1Fb.classList.remove('is-success');
+          setZyText(s1Fb, `點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]上[ㄕㄤˋ]面[ㄇㄧㄢˋ]任[ㄖㄣˋ]意[ㄧˋ]區[ㄑㄩ]域[ㄩˋ]，就[ㄐㄧㄡˋ]會[ㄏㄨㄟˋ]看[ㄎㄢˋ]到[ㄉㄠˋ]介[ㄐㄧㄝˋ]紹[ㄕㄠˋ]喔[ㄛ]！`);
+        }
+      }
+
+      renderStage2Floor();
+      if (!appState.s2Floor) {
+        var s2MyFb = document.getElementById('s2-my-fb');
+        if (s2MyFb) s2MyFb.classList.add('hidden');
+      }
+
+      renderStage3Roles(appState.s3Roles.length ? appState.s3Roles[appState.s3Roles.length - 1] : null);
+      if (appState.s3Roles.length === 0) {
+        var s3Fb = document.getElementById('s3-explore-fb');
+        if (s3Fb) {
+          s3Fb.classList.remove('is-success');
+          setZyText(s3Fb, `點[ㄉㄧㄢˇ]點[ㄉㄧㄢˇ]每[ㄇㄟˇ]張[ㄓㄤ]名[ㄇㄧㄥˊ]牌[ㄆㄞˊ]，認[ㄖㄣˋ]識[ㄕˋ]他[ㄊㄚ]們[˙ㄇㄣ]吧[˙ㄅㄚ]！`);
+        }
+      }
+
+      renderStage4Jobs(appState.s4Jobs.length ? appState.s4Jobs[appState.s4Jobs.length - 1] : null);
+      if (appState.s4Jobs.length === 0) {
+        var s4Fb = document.getElementById('s4-explore-fb');
+        if (s4Fb) {
+          s4Fb.classList.remove('is-success');
+          setZyText(s4Fb, `試[ㄕˋ]著[˙ㄓㄜ]把[ㄅㄚˇ]三[ㄙㄢ]項[ㄒㄧㄤˋ]工[ㄍㄨㄥ]作[ㄗㄨㄛˋ]都[ㄉㄡ]點[ㄉㄧㄢˇ]過[ㄍㄨㄛˋ]一[ㄧ]次[ㄘˋ]吧[˙ㄅㄚ]！`);
+        }
+      }
+
+      for (var sc = 1; sc <= 2; sc++) {
+        var gBtn = document.getElementById('s5-c' + sc + '-good');
+        var bBtn = document.getElementById('s5-c' + sc + '-bad');
+        var scFb = document.getElementById('s5-c' + sc + '-fb');
+        if (bBtn) bBtn.classList.remove('is-on');
+        if (appState.s5Scenes && appState.s5Scenes[sc]) {
+          if (gBtn) gBtn.classList.add('is-on');
+          if (scFb) {
+            scFb.classList.remove('hidden', 'is-hint');
+            scFb.classList.add('is-success');
+            setZyText(scFb, sc === 1
+              ? `太[ㄊㄞˋ]有[ㄧㄡˇ]禮[ㄌㄧˇ]貌[ㄇㄠˋ]了[˙ㄌㄜ]！主[ㄓㄨˇ]動[ㄉㄨㄥˋ]問[ㄨㄣˋ]「好[ㄏㄠˇ]」，圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]阿[ㄚ]姨[ㄧˊ]和[ㄏㄢˋ]志[ㄓˋ]工[ㄍㄨㄥ]媽[ㄇㄚ]媽[˙ㄇㄚ]聽[ㄊㄧㄥ]了[˙ㄌㄜ]一[ㄧ]定[ㄉㄧㄥˋ]很[ㄏㄣˇ]開[ㄎㄞ]心[ㄒㄧㄣ]！`
+              : `懂[ㄉㄨㄥˇ]得[˙ㄉㄜ]感[ㄍㄢˇ]恩[ㄣ]的[˙ㄉㄜ]好[ㄏㄠˇ]孩[ㄏㄞˊ]子[˙ㄗ]！借[ㄐㄧㄝˋ]還[ㄏㄨㄢˊ]書[ㄕㄨ]時[ㄕˊ]說[ㄕㄨㄛ]「謝[ㄒㄧㄝˋ]謝[˙ㄒㄧㄝ]」，能[ㄋㄥˊ]表[ㄅㄧㄠˇ]達[ㄉㄚˊ]對[ㄉㄨㄟˋ]服[ㄈㄨˊ]務[ㄨˋ]人[ㄖㄣˊ]員[ㄩㄢˊ]的[˙ㄉㄜ]感[ㄍㄢˇ]謝[ㄒㄧㄝˋ]！`);
+          }
+        } else {
+          if (gBtn) gBtn.classList.remove('is-on');
+          if (scFb) scFb.classList.add('hidden');
+        }
+      }
+
+      renderStage6Steps();
+      if (appState.s6Step === 0) {
+        var s6Fb = document.getElementById('s6-explore-fb');
+        if (s6Fb) {
+          s6Fb.classList.remove('is-success', 'is-hint');
+          setZyText(s6Fb, `先[ㄒㄧㄢ]找[ㄓㄠˇ]出[ㄔㄨ]「第[ㄉㄧˋ]一[ㄧ]步[ㄅㄨˋ]」應[ㄧㄥ]該[ㄍㄞ]準[ㄓㄨㄣˇ]備[ㄅㄟˋ]什[ㄕㄣˊ]麼[˙ㄇㄜ]呢[˙ㄋㄜ]？`);
+        }
+      }
+
+      renderSelfChecks();
+      renderMission();
+      renderCertificate();
+
+      for (var s = 1; s <= 6; s++) {
+        var opts = ['a', 'b', 'c'];
+        for (var j = 0; j < opts.length; j++) {
+          var b = document.getElementById('q' + s + '-' + opts[j]);
+          if (b) b.classList.remove('is-correct', 'is-wrong');
+        }
+        var fb = document.getElementById('q' + s + '-fb');
+        if (appState.completed[s]) {
+          var btnA = document.getElementById('q' + s + '-a');
+          if (btnA) btnA.classList.add('is-correct');
+          if (fb) {
+            fb.classList.remove('hidden', 'is-hint');
+            fb.classList.add('is-success');
+            setZyText(fb, QUIZ_FEEDBACK[s].a.msg);
+          }
+        } else if (fb) {
+          fb.classList.add('hidden');
+        }
+      }
+
+      if (!appState.s2Found) {
+        var s2Fb = document.getElementById('s2-explore-fb');
+        if (s2Fb) {
+          s2Fb.classList.remove('is-success', 'is-hint');
+          setZyText(s2Fb, `請[ㄑㄧㄥˇ]點[ㄉㄧㄢˇ]選[ㄒㄩㄢˇ]看[ㄎㄢˋ]看[ㄎㄢˋ]，找[ㄓㄠˇ]出[ㄔㄨ]「圖[ㄊㄨˊ]書[ㄕㄨ]館[ㄍㄨㄢˇ]」在[ㄗㄞˋ]哪[ㄋㄚˇ]裡[ㄌㄧˇ]！`);
+        }
+        var libCard = document.getElementById('s2-place-library');
+        if (libCard) libCard.classList.remove('is-visited', 'is-selected');
+      }
+
+      if (!appState.missionAccepted) {
+        var mBtn = document.getElementById('btn-mission');
+        var mFb = document.getElementById('mission-fb');
+        if (mBtn) mBtn.classList.remove('is-on');
+        if (mFb) mFb.classList.add('hidden');
+      }
+
+      var errEl = document.getElementById('cert-error-msg');
+      if (errEl) errEl.classList.add('hidden');
+      var inputEl = document.getElementById('student-name-input');
+      if (inputEl && !appState.studentName) inputEl.value = '';
+
+      updateProgressUi();
+    }
+
+    async function initApp() {
+      renderAllStaticZhuyin();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.zhuyinOn === 'boolean') appState.zhuyinOn = saved.zhuyinOn;
+            if (saved.completed) appState.completed = saved.completed;
+            if (Array.isArray(saved.s1Spots)) appState.s1Spots = saved.s1Spots;
+            if (typeof saved.s2Found === 'boolean') appState.s2Found = saved.s2Found;
+            if (typeof saved.s2Floor === 'string') appState.s2Floor = saved.s2Floor;
+            if (Array.isArray(saved.s3Roles)) appState.s3Roles = saved.s3Roles;
+            if (Array.isArray(saved.s4Jobs)) appState.s4Jobs = saved.s4Jobs;
+            if (saved.s5Scenes) appState.s5Scenes = saved.s5Scenes;
+            if (typeof saved.s6Step === 'number') appState.s6Step = saved.s6Step;
+            if (Array.isArray(saved.selfChecks)) appState.selfChecks = saved.selfChecks;
+            if (typeof saved.missionAccepted === 'boolean') appState.missionAccepted = saved.missionAccepted;
+            if (typeof saved.studentName === 'string') appState.studentName = saved.studentName;
+            if (typeof saved.certIssued === 'boolean') appState.certIssued = saved.certIssued;
+            if (typeof saved.certDate === 'string') appState.certDate = saved.certDate;
+          }
+        } catch (err) {
+          /* Start fresh on read error */
+        }
+      }
+
+      restoreAllViews();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
